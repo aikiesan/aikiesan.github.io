@@ -10,8 +10,8 @@
 
 {% macro sheet(m, brazil, up, one, video=False) %}
 <div class="sheet{% if m.still_ready and not one %} whole{% endif %}"><div class="pic">
-{% if video and m.video_ready and not one %}<video controls loop muted playsinline preload="metadata" poster="{{ m.still }}"><source src="{{ m.video }}" type="video/mp4"></video>
-{% elif m.still_ready and not one %}<img src="{{ up }}maps/{{ m.slug }}/{{ m.still }}" alt="{{ m.alt }}">
+{% if video and m.video_ready and not one %}<video controls loop muted playsinline preload="metadata" poster="{{ m.small }}" aria-label="{{ m.alt }}"><source src="{{ m.video }}" type="video/mp4"></video>
+{% elif m.still_ready and not one %}<img src="{{ up }}maps/{{ m.slug }}/{{ m.small }}" alt="{{ m.alt }}">
 {% else %}{{ shape(m.place, brazil) }}<p class="note"><mark>{{ 'Animation (map.mp4) goes here' if video and m.video else 'Map (map.png) goes here' }}</mark></p>{% endif %}
 </div>
 {% if not (m.still_ready and not one) %}<div><h3>{{ m.title }}</h3><i>{{ m.sentence }}</i></div>

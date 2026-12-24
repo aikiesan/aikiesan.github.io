@@ -1,7 +1,7 @@
 # cv: the word in the left column of the PDF CV. Items without it stay out of the PDF.
 - group: Data sets
   items:
-    - {name: Weekly Map 2027, text: "From 5 January 2027, one record a week: the values on the map, the code and a DOI.", kind: "CC BY 4.0, streets under ODbL", page: maps}
+    - {name: Weekly Map 2027, text: "One record for each map: the values on the map, the code and a DOI.", kind: "CC BY 4.0, streets under ODbL", page: maps}
     - {home: true, cv: Atlas, name: Essencial, text: "An atlas of Brazil in Portuguese and English. Each map comes with GeoPackage layers and its method.", kind: CC BY 4.0, url: "https://aikiesan.github.io/essencial-geo/en/"}
     - {home: true, cv: Data set, name: PILAR-2b data set, text: "The data set behind the São Paulo version of the platform, in UNICAMP’s research data repository.", kind: "doi.org/10.25824/redu/F36WP9", url: "https://doi.org/10.25824/redu/F36WP9"}
 - group: Software

@@ -94,7 +94,7 @@ def load_map(folder, base):
             dist.append({**f, "contentUrl": url})
         lic = next((v for k, v in LICENCES.items() if k in f["license"]), f["license"])
         files.append({**f, "licence": lic, "local": local, "href": f.get("contentUrl"),
-                      "size": size(folder / f["name"]) if local else ""})
+                      "size": f.get("contentSize") or (size(folder / f["name"]) if local else "")})
     page = f"{base}maps/{slug}/"
     ld = {**meta, "@id": page, "url": page, "distribution": dist}
     if not TODO.search(doi):
@@ -104,7 +104,10 @@ def load_map(folder, base):
     bibtex = (f"@misc{{cerejo{meta['datePublished'][:4]}map{w['number']},\n  author    = {{Cerejo, Lucas Nakamura}},\n"
               f"  title     = {{{meta['name']}}},\n  year      = {{{meta['datePublished'][:4]}}},\n"
               f"  publisher = {{Zenodo}},\n  doi       = {{{doi}}},\n  note      = {{Map and data set}}\n}}")
-    return {**w, "slug": slug, "folder": folder, "title": meta["name"], "date": meta["datePublished"], "doi": doi,
+    return {**w, "slug": slug, "folder": folder, "title": meta["name"],
+            "date": slug[:10],                    # the day it comes out, from the folder name; the data may be out earlier
+            "published": meta["datePublished"], "small": "small.jpg" if has("small.jpg") else w.get("still"),
+            "card": "card.jpg" if has("card.jpg") else w.get("still"), "doi": doi,
             "doi_ready": not TODO.search(doi), "author": author, "citation": meta["citation"], "bibtex": bibtex,
             "files": files, "ld": ld, "still_ready": has(w.get("still")), "video_ready": has(w.get("video")),
             "coverage": years(meta.get("temporalCoverage", "")), "place_name": meta["spatialCoverage"]["name"],
@@ -196,6 +199,9 @@ def main():
             for f in m["files"]:
                 if f["local"] and not f["href"]:
                     shutil.copy(m["folder"] / f["name"], dest.parent)
+            for name in {m["small"], m["card"]}:
+                if name and (m["folder"] / name).exists():
+                    shutil.copy(m["folder"] / name, dest.parent)
             (dest.parent / "metadata.json").write_text(json.dumps(m["ld"], ensure_ascii=False, indent=2))
     items = "".join(
         f"<item><title>{escape(n['title'])}</title><link>{base}{('maps/' + n['map']['slug'] + '/') if n['map'] else 'news/'}</link>"

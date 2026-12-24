@@ -11,10 +11,10 @@
 <link rel="canonical" href="{{ canonical }}">
 <link rel="alternate" type="application/rss+xml" title="News" href="{{ up }}rss.xml">
 <meta property="og:title" content="{{ title }}"><meta property="og:url" content="{{ canonical }}">
-<meta property="og:image" content="{{ base }}{{ 'maps/' ~ m.slug ~ '/' ~ m.still if m and m.still_ready else 'img/portrait.jpg' }}">
+<meta property="og:image" content="{{ base }}{{ 'maps/' ~ m.slug ~ '/' ~ m.small if m and m.still_ready else 'img/portrait.jpg' }}">
 {% if m %}
 <meta name="citation_title" content="{{ m.title }}"><meta name="citation_author" content="Cerejo, Lucas Nakamura">
-<meta name="citation_publication_date" content="{{ m.date | replace('-', '/') }}"><meta name="citation_publisher" content="Zenodo">
+<meta name="citation_publication_date" content="{{ m.published | replace('-', '/') }}"><meta name="citation_publisher" content="Zenodo">
 {% if m.doi_ready %}<meta name="citation_doi" content="{{ m.doi }}">
 {% endif %}
 {% endif %}

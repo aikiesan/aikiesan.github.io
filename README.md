@@ -11,8 +11,9 @@ Plain HTML made by one Python script. No database.
 
 1. Make a folder `maps/2027-01-26-sao-paulo/` and put in `metadata.json` and the map's files
    (`map.png`, `map.mp4`, `data.csv`...). Start from `examples/metadata.json`.
-2. Fill in every `[[blank]]` and set `"status": "final"`.
-3. Push. The map page, the Maps page, the home page, the news and the RSS feed update themselves.
+2. Run `python tools/small_pictures.py maps/<folder>` for the light pictures.
+3. Fill in every `[[blank]]` and set `"status": "final"`.
+4. Push. The map page, the Maps page, the home page, the news and the RSS feed update themselves.
 
 `metadata.json` is a schema.org Dataset, plus one block, `weekly_map`, with what only the page needs
 (finding, method, limits, theme, place). Files over 50 MB should stay on Zenodo: give them a

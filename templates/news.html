@@ -1,6 +1,6 @@
 {% import 'parts.html' as p %}
 {% if not one %}{{ p.brazil_def(brazil) }}{% endif %}
-<section class="field head"><div class="in"><h1>News</h1><p>A new map every Tuesday, and a short note when something else happens.</p></div></section>
+<section class="field head"><div class="in"><h1>News</h1><p>A new map every Tuesday in 2027, and a short note when something else happens.</p></div></section>
 <section class="band"><div class="in"><ul class="feed long">
 {% for n in news %}<li><time datetime="{{ n.date }}">{{ n.date | day(n.date_text if n.date_text is defined else None) }}</time>
 <div class="what"><h2>{% if n.map %}<a href="{{ url(n.map.slug) }}">{{ n.title }}</a>{% else %}{{ n.title }}{% endif %}</h2><p>{{ n.text | mark }}</p>

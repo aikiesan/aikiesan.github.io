@@ -1,0 +1,225 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "In Brazil, where did five months of rain fall in three?",
+  "description": "São Paulo and Paraná states together had 741 mm of rain from September to November 2026. That is 5.3 months of normal spring rain in three months, and the most since 1981.",
+  "creator": {
+    "@type": "Person",
+    "name": "Lucas Nakamura Cerejo",
+    "givenName": "Lucas Nakamura",
+    "familyName": "Cerejo",
+    "@id": "https://orcid.org/0000-0002-9292-2752"
+  },
+  "identifier": "https://doi.org/10.5281/zenodo.25599404",
+  "url": "https://doi.org/10.5281/zenodo.25599404",
+  "citation": "Cerejo, L. N. (2026). In Brazil, where did five months of rain fall in three? [Map and data set]. Zenodo. https://doi.org/10.5281/zenodo.25599404",
+  "datePublished": "2026-12-24",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+  },
+  "inLanguage": [
+    "en-GB",
+    "pt-BR"
+  ],
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "keywords": [
+    "Brazil",
+    "rain",
+    "spring 2026",
+    "El Niño",
+    "climate",
+    "CHIRPS",
+    "extreme rainfall",
+    "floods",
+    "São Paulo",
+    "Paraná",
+    "map",
+    "open data"
+  ],
+  "temporalCoverage": "1981-09-01/2026-11-30",
+  "spatialCoverage": {
+    "@type": "Place",
+    "name": "Brazil"
+  },
+  "variableMeasured": [
+    {
+      "@type": "PropertyValue",
+      "name": "code, name, state",
+      "description": "IBGE municipality code, name and state"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "rain_2026_mm",
+      "description": "Rain from 1 September to 30 November 2026, area average, mm"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "mean_1991_2020_mm",
+      "description": "Mean for the same months, 1991 to 2020, mm"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "ratio_to_mean",
+      "description": "rain_2026_mm ÷ mean_1991_2020_mm"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "months_of_normal_rain",
+      "description": "3 × ratio_to_mean. 3 is a normal season"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "highest_before_2026_mm, highest_before_2026_year",
+      "description": "The rainiest of the same seasons from 1981 to 2025, and its year"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "note",
+      "description": "\"one grid cell\" marks municipalities too small for the grid"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "period, source, doi",
+      "description": "Repeated on every row"
+    }
+  ],
+  "isBasedOn": [
+    "https://doi.org/10.15780/G2JQ0P",
+    "https://doi.org/10.1038/s41597-026-07096-4",
+    "https://www.in.gov.br/consulta",
+    "https://portal.inmet.gov.br/uploads/notastecnicas/Painel-El-Ni%C3%B1o-6-Edi%C3%A7%C3%A3o.pdf",
+    "https://www.ibge.gov.br/geociencias/organizacao-do-territorio/malhas-territoriais/15774-malhas.html"
+  ],
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "name": "map.png",
+      "encodingFormat": "image/png",
+      "description": "Still map, 2160 × 2700 px"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "map.mp4",
+      "encodingFormat": "video/mp4",
+      "description": "Animation, 16 seconds, no sound"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "data.csv",
+      "encodingFormat": "text/csv",
+      "description": "Rain, mean and months of normal rain for every municipality",
+      "contentUrl": "https://zenodo.org/records/25599404/files/data.csv?download=1",
+      "contentSize": "984 kB"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "season.tif",
+      "encodingFormat": "image/tiff",
+      "description": "The rain grid drawn on the map, date by date, and the 1991 to 2020 mean",
+      "contentUrl": "https://zenodo.org/records/25599404/files/season.tif?download=1",
+      "contentSize": "9.9 MB"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "states.csv",
+      "encodingFormat": "text/csv",
+      "description": "The same figures by state",
+      "contentUrl": "https://zenodo.org/records/25599404/files/states.csv?download=1",
+      "contentSize": "4 kB"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "region_by_year.csv",
+      "encodingFormat": "text/csv",
+      "description": "Spring rain in São Paulo and Paraná since 1981: the bars",
+      "contentUrl": "https://zenodo.org/records/25599404/files/region_by_year.csv?download=1",
+      "contentSize": "5 kB"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "region_2026_by_date.csv",
+      "encodingFormat": "text/csv",
+      "description": "The same for 2026, every five days",
+      "contentUrl": "https://zenodo.org/records/25599404/files/region_2026_by_date.csv?download=1",
+      "contentSize": "2 kB"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "emergencies.csv",
+      "encodingFormat": "text/csv",
+      "description": "The dots: municipality, cause, date of decree and federal order",
+      "contentUrl": "https://zenodo.org/records/25599404/files/emergencies.csv?download=1",
+      "contentSize": "39 kB"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "code.zip",
+      "description": "Scripts that rebuild everything, with boundaries and typefaces",
+      "encodingFormat": "application/zip",
+      "license": "https://opensource.org/licenses/MIT",
+      "contentUrl": "https://zenodo.org/records/25599404/files/code.zip?download=1",
+      "contentSize": "17.5 MB"
+    }
+  ],
+  "weekly_map": {
+    "status": "final",
+    "number": 1,
+    "theme": "Rain and climate",
+    "place": "Brazil",
+    "sentence": "São Paulo and Paraná states together had 741 mm of rain from September to November 2026. That is 5.3 months of normal spring rain in three months, and the most since 1981.",
+    "finding": "By 25 October, the two states had already had their normal rain for the whole season, 421 mm.",
+    "time_steps": [
+      "2026"
+    ],
+    "still": "map.png",
+    "video": "map.mp4",
+    "alt": "Map of south-eastern and southern Brazil, coloured by how many months of normal spring rain fell from September to November 2026. The darkest blues, five months or more, cover most of Paraná and the centre and south of São Paulo state. Sand colours in the north had less than normal. Orange dots mark municipalities in emergency for heavy rain or floods. Below, bars show spring rain in São Paulo and Paraná since 1981: 741 mm in 2026, the tallest, against 646 mm in 2015 and a normal of 421 mm.",
+    "method": [
+      "Add the CHIRPS v3.0 monthly rain grids for September, October and November in each year from 1981 to 2026. For 2026, add the five-day grids too; they give the same total.",
+      "On every 0.05° cell (about 5.5 km), divide the 2026 rain by the 1991 to 2020 mean, and multiply by three. The result is months of normal spring rain.",
+      "For municipalities and states, average the rain over the area first, then divide.",
+      "On the map, the grid is smoothed between cells. The tables use the original cells.",
+      "Between two five-day dates, the animation assumes even rain.",
+      "The emergencies were read in the federal orders, or in summaries of them. Only rows with a dated municipal decree from 1 September to 30 November are included."
+    ],
+    "limits": [
+      "São Paulo and Paraná were chosen for the bars after seeing the map, because most of the area with five months or more is there. The official Southeast region as a whole (SP, RJ, MG and ES) did not have its rainiest spring since 1981.",
+      "CHIRPS combines satellite images with rain gauges. It smooths local storms, so a gauge can record much more rain than the grid shows.",
+      "\"Since 1981\" is the length of this record. Older gauge records may hold rainier springs.",
+      "Here, spring means September to November, as climate services count it.",
+      "Brazil's climate agencies rated this El Niño as very strong. This map shows rain that fell during it. It does not measure how much of the rain was caused by it.",
+      "Each dot is a municipality where the federal government recognised an emergency for heavy rain, flash floods, floods or flooded streets. It appears on the date of the municipality's decree, which can be days after the event. A dot is not a count of floods or of people affected.",
+      "The list of 212 decrees in 202 municipalities covers São Paulo, Paraná, Santa Catarina, Rio de Janeiro, Minas Gerais, Espírito Santo and Mato Grosso do Sul, with orders published up to 23 December. It is not complete. Rio Grande do Sul and the other states were not collected. A place without a dot may also have had floods.",
+      "Emergencies for wind, hail, landslides or drought are left out. A municipality can have more than one decree; the map shows the first.",
+      "The map ends on 30 November.",
+      "Fernando de Noronha (PE) is outside the grid used and has no data."
+    ],
+    "sources": [
+      {
+        "name": "Rain: CHIRPS v3.0, Climate Hazards Center, UC Santa Barbara, CC BY 4.0",
+        "url": "https://doi.org/10.15780/G2JQ0P"
+      },
+      {
+        "name": "About the rain data: Funk et al. (2026), Scientific Data 13, 718",
+        "url": "https://doi.org/10.1038/s41597-026-07096-4"
+      },
+      {
+        "name": "Emergencies: orders (portarias) of the National Civil Defence Secretariat in the Diário Oficial da União, read through Atlas Público and Banda B",
+        "url": "https://www.in.gov.br/consulta"
+      },
+      {
+        "name": "El Niño: Painel El Niño, 6th bulletin (INMET, INPE, ANA, Cemaden, SGB, SEDEC, Censipam)",
+        "url": "https://portal.inmet.gov.br/uploads/notastecnicas/Painel-El-Ni%C3%B1o-6-Edi%C3%A7%C3%A3o.pdf"
+      },
+      {
+        "name": "Boundaries: IBGE, Malha Municipal 2025",
+        "url": "https://www.ibge.gov.br/geociencias/organizacao-do-territorio/malhas-territoriais/15774-malhas.html"
+      }
+    ],
+    "portuguese": {
+      "title": "No Brasil, onde choveu em três meses o normal de cinco?",
+      "text": "Na maior parte do Paraná e em boa parte do estado de São Paulo. Juntos, os dois estados tiveram 741 mm de chuva de setembro a novembro de 2026. O normal é 421 mm. Em 25 de outubro já tinha chovido o normal da primavera inteira. Foi durante um El Niño muito forte. Cada ponto é um município com emergência por chuva ou enchente reconhecida pelo governo federal; a lista cobre sete estados e não está completa. Dados de chuva: CHIRPS v3.0."
+    }
+  }
+}
