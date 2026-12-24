@@ -24,8 +24,9 @@ sections:
       - {when: "2026", what: "Technical visit, DBFZ, Leipzig, Germany", more: "German Biomass Research Centre."}
   - title: Service
     rows:
+      - {when: "2026", what: "Organising committee, 2nd Annual CP2b Workshop, UNICAMP"}
       - {when: "2026", what: "Organising and scientific committees, 1st São Paulo Forum on Biogas and Bioproducts"}
-      - {when: "2026", what: "Proposal reviewer, Programa Centelha", more: "For the research foundations of Minas Gerais, Rio de Janeiro, Rio Grande do Sul and Acre."}
+      - {when: "2026", what: "Proposal reviewer, Programa Centelha", more: "Editions of São Paulo, Minas Gerais, Rio de Janeiro, Rio Grande do Sul, Acre and Pará."}
       - {when: "2025–today", what: "Reviewer, Hygeia and Interagir"}
       - {when: "2022–today", what: "Reviewer, Risco"}
       - {when: "2020–2025", what: "Volunteer, Campanha Nacional Despejo Zero", more: "National campaign against evictions; coordinated the communication group."}
