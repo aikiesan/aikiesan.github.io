@@ -34,4 +34,5 @@ sections:
     rows:
       - {when: "Mapping", what: "PostGIS, QGIS, ArcGIS Pro, Google Earth Engine, remote sensing"}
       - {when: "Code", what: "Python, R, SQL, FastAPI, Leaflet, Docker, GeoServer"}
+      - {when: "Training", what: "Land-use change modelling with the LUCAS model, modules I and II, 36 hours, UNICAMP, July 2026"}
       - {when: "Languages", what: "Portuguese, English (C1, TOEFL ITP 2023), Spanish; some French, Japanese and Korean"}
