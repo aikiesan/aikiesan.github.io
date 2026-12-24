@@ -19,7 +19,7 @@ sections:
       - {when: "2019", what: "Degree in Architecture and Urbanism, Universidade São Francisco"}
   - title: International work
     rows:
-      - {when: "2025–2026", what: "Adviser, UN 17 SDGs Commission, International Union of Architects (UIA)", more: "Data and maps for Panorama SDG and SDG Toolbox, launched at the UIA World Congress in Barcelona, and the world map in the UIA Guidebook for the 2030 Agenda, 2026."}
+      - {when: "2025–2026", what: "Volunteer consultant, UN 17 SDGs Commission, International Union of Architects (UIA)", more: "Data and maps for Panorama SDG and SDG Toolbox, launched at the UIA World Congress in Barcelona, and the world map in the UIA Guidebook for the 2030 Agenda, 2026."}
       - {when: "2026", what: "Speaker and volunteer, FOSS4G Europe, Timișoara, Romania"}
       - {when: "2026", what: "Technical visit, DBFZ, Leipzig, Germany", more: "German Biomass Research Centre."}
   - title: Service
