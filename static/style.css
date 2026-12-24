@@ -118,6 +118,7 @@ header[hidden]{display:none}
 figcaption{padding-top:8px;font-size:16px;color:var(--quiet)}
 .strip{display:grid;gap:20px;margin-top:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr))}
 .strip a{color:var(--ink);display:grid;gap:8px;text-decoration:none;align-content:start}.strip a:hover b{text-decoration:underline}
+.strip span{font-size:14px;overflow-wrap:anywhere}
 .strip img{width:100%;border:1px solid var(--ink)}
 
 .index{display:grid;gap:32px 56px;align-items:center}
