@@ -41,7 +41,7 @@ research:
       - {name: Code, url: "https://github.com/aikiesan/Biomass_Brasil_Pipeline"}
   - title: Architecture for the 2030 Agenda
     text: >-
-      For the International Union of Architects I build the data side of Panorama SDG, a world
+      As a volunteer for the International Union of Architects I built the data side of Panorama SDG, a world
       map of projects that work towards the Sustainable Development Goals.
     links:
       - {name: Code, url: "https://github.com/aikiesan/Panorama_SDGs"}
