@@ -1,14 +1,18 @@
-# The two sentences under the name.
+# The two sentences at the top.
 intro: >-
   I am an architect and urban planner who maps Brazil with open data, now a postdoctoral
   researcher at UNICAMP. Every Tuesday of 2027 I publish one map, with its data, code and a DOI.
 portrait: portrait.jpg
-year: 2027
+# The lines under the name.
+role:
+  - Postdoctoral researcher
+  - NIPE and CP2b, UNICAMP
+  - Campinas, Brazil
 # The large map at the top. Draw it from a published data file, never by hand.
 hero:
   image: hero.jpg
   label: On this map
-  title: "Cattle per person in 2024, from cream (fewer than 1 for every 10 people) to orange (20 or more each)"
+  title: "Cattle per person in 2024. Orange: 20 or more each. Cream: fewer than 1 for every 10 people."
   alt: "Map of Brazil by municipality, shaded by cattle per person. Orange marks 20 or more, mostly from Rondônia and Mato Grosso to Mato Grosso do Sul, Tocantins and southern Pará"
   url: "https://doi.org/10.5281/zenodo.24746919"
 # One dog per tool. "where" says where the tool is really used.

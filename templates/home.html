@@ -1,26 +1,30 @@
 {% import 'parts.html' as p %}{% import 'chrome.html' as c %}
 {% if not one or key == 'home' %}{{ p.brazil_def(brazil) }}{% endif %}
-<section class="in hero"><div class="map"><img src="{{ img(home.hero.image) }}" alt="{{ home.hero.alt }}">
-<div class="insets"><figure><figcaption>The mapmaker, Campinas</figcaption><img src="{{ img(home.portrait) }}" alt="Portrait of Lucas, smiling, by a river"></figure>
-<a href="{{ home.hero.url }}"><b>{{ home.hero.label }}</b><br>{{ home.hero.title }}</a></div></div>
-<div class="name"><h1>{{ site.name }}</h1><span>{{ home.year }}</span></div>
+{% macro box(name, title, page, more) %}<section class="box {{ name }}"><h2>{% if page %}<a href="{{ url(page) }}">{{ title }}</a>{% else %}{{ title }}{% endif %}</h2>{{ caller() }}{% if page %}<a class="more" href="{{ url(page) }}">{{ more }}</a>{% endif %}</section>{% endmacro %}
+<div class="in desk">
+<div class="me-card"><img src="{{ img(home.portrait) }}" alt="Portrait of Lucas, smiling, by a river">
+<div class="who"><h1>{{ site.name }}</h1><ul>{% for line in home.role %}<li>{{ line }}</li>{% endfor %}</ul></div>
+{{ c.legend(url, 'home') }}
+<div class="links">{% for l in site.links if l.url %}<a href="{{ l.url }}" rel="me">{{ l.name }}</a>{% endfor %}</div></div>
+<div class="board"><div class="cells">
 <p class="intro">{{ home.intro }}</p>
-{{ c.legend(url, 'home') }}</section>
+<div class="map"><img src="{{ img(home.hero.image) }}" alt="{{ home.hero.alt }}"><a href="{{ home.hero.url }}"><b>{{ home.hero.label }}</b> {{ home.hero.title }}</a></div>
 
-<section class="band" style="margin-top:20px"><div class="in"><div class="split"><h2>Latest maps</h2><a href="{{ url('maps') }}">All maps</a></div>
-<div class="cards">{% set ready = maps | rejectattr('draft') | list %}
-{% for m in ready[:3] %}<a class="card" href="{{ url(m.slug) }}">{{ p.sheet(m, brazil, up, one) }}</a>{% endfor %}
-{% for e in essencial.latest[:3 - ready[:3] | length] %}<a class="card" href="https://doi.org/{{ e.doi }}"><img src="{{ img(e.number ~ '-map.jpg') }}" alt=""><h3>{{ e.title }}</h3><p>From Essencial, the atlas. doi.org/{{ e.doi }}</p></a>{% endfor %}</div></div></section>
+{% call box('news', 'News', 'news', 'All news') %}<ul class="lines">{% for n in (news | rejectattr('draft') | list)[:4] %}<li>{% if n.image is defined and not n.map %}<img src="{{ img(n.image) }}" alt="{{ n.alt }}" style="object-position:{{ n.focus if n.focus is defined else '50% 50%' }}">{% endif %}
+<div><time class="quiet" datetime="{{ n.date }}">{{ n.date | day(n.date_text if n.date_text is defined else None) }}</time>{% if n.map %}<a href="{{ url(n.map.slug) }}"><b>{{ n.title }}</b></a>{% elif n.links is defined %}<a href="{{ n.links[0].url }}"><b>{{ n.title }}</b></a>{% else %}<b>{{ n.title }}</b>{% endif %}</div></li>{% endfor %}</ul>{% endcall %}
 
-<section class="band"><div class="in"><div class="split"><h2>News</h2><a href="{{ url('news') }}">All news</a></div>
-<div class="cards">{% for n in (news | rejectattr('draft') | selectattr('image', 'defined') | list)[:3] %}<article><img src="{{ img(n.image) }}" alt="{{ n.alt }}" style="object-position:{{ n.focus if n.focus is defined else '50% 50%' }}" loading="lazy"><time class="quiet" datetime="{{ n.date }}">{{ n.date | day(n.date_text if n.date_text is defined else None) }}</time><h3>{{ n.title }}</h3><p>{{ n.text }}</p>{% if n.links is defined %}{{ p.out(n.links[:1], url) }}{% endif %}</article>{% endfor %}</div></div></section>
+{% call box('maps', 'Latest maps', 'maps', 'All maps') %}{% set ready = maps | rejectattr('draft') | list %}<ul class="tiles">
+{% for m in ready[:3] %}<li><a href="{{ url(m.slug) }}">{% if m.still_ready and not one %}<img src="{{ up }}maps/{{ m.slug }}/{{ m.still }}" alt="">{% else %}{{ p.shape(m.place, brazil) }}{% endif %}<b>{{ m.title }}</b></a></li>{% endfor %}
+{% for e in essencial.latest[:3 - ready[:3] | length] %}<li><a href="https://doi.org/{{ e.doi }}"><img src="{{ img(e.number ~ '-map.jpg') }}" alt=""><b>{{ e.title }}</b></a></li>{% endfor %}</ul>
+<p class="quiet">{% if ready %}A new one every Tuesday.{% else %}From Essencial, the atlas. The weekly series starts on Tuesday, 5 January 2027.{% endif %}</p>{% endcall %}
 
-<section class="field" style="margin-top:24px"><div class="in"><h2>What I work on</h2>
-<div class="four">{% for r in home.research %}<div><h3>{{ r.title }}</h3><p>{{ r.text }}</p>{{ p.out(r.links, url) }}</div>{% endfor %}</div>
-<h3 style="font-size:28px;margin-top:clamp(48px,5vw,72px)">The full stack, on its daily walk</h3>
-<ul class="walk">{% for t in home.stack %}<li><div class="ground">{{ art.dog_svg(loop.index0) }}</div><b>{{ t.tool }}</b>{{ t.where }}</li>{% endfor %}</ul></div></section>
+{% call box('publications', 'Publications', 'publications', 'All publications') %}<ul class="lines">{% set picks = namespace(all=[]) %}{% for g in publications %}{% set picks.all = picks.all + g['items'] | selectattr('home', 'defined') | list %}{% endfor %}{% for i in picks.all | sort(attribute='year', reverse=true) %}<li><div>{% if i.url is defined %}<a href="{{ i.url }}"><b>{{ i.title }}</b></a>{% else %}<b>{{ i.title }}</b>{% endif %}<span class="quiet">{{ i.where }}{% if i.year | string not in i.where %}, {{ i.year }}{% endif %}</span></div></li>{% endfor %}</ul>{% endcall %}
 
-<section class="band" style="margin-top:24px"><div class="in three">
-<div><h2>Publications</h2><ul class="lines">{% for i in publications | map(attribute='items') | sum(start=[]) | selectattr('home', 'defined') | sort(attribute='year', reverse=true) %}{% endfor %}</ul><a href="{{ url('publications') }}">All publications</a></div>
-<div><h2>Data and code</h2><ul class="lines">{% for g in data %}{% for i in g['items'] if i.home is defined %}<li><a href="{{ i.url }}"><b>{{ i.name }}</b></a><span class="quiet">{{ i.text }}</span></li>{% endfor %}{% endfor %}</ul><a href="{{ url('data') }}">All data and code</a></div>
-<div><h2>CV</h2><ul class="lines">{% for s in cv.sections %}{% for r in s.rows if r.home is defined %}<li><b>{{ r.what }}</b><span class="quiet">{{ r.when | replace('–', ' to ') }}</span></li>{% endfor %}{% endfor %}</ul><a href="{{ url('cv') }}">Full CV</a></div></div></section>
+{% call box('data', 'Data and code', 'data', 'All data and code') %}<ul class="lines">{% for g in data %}{% for i in g['items'] if i.home is defined %}<li><div><a href="{{ i.url }}"><b>{{ i.name }}</b></a><span class="quiet">{{ i.text }}</span></div></li>{% endfor %}{% endfor %}</ul>{% endcall %}
+
+{% call box('research', 'What I work on', '', '') %}<ul class="topics">{% for r in home.research %}<li><h3>{{ r.title }}</h3><p>{{ r.text }}</p>{{ p.out(r.links, url) }}</li>{% endfor %}</ul>{% endcall %}
+
+{% call box('cv', 'CV', 'cv', 'Full CV') %}<ul class="lines">{% for s in cv.sections %}{% for r in s.rows if r.home is defined %}<li><div><b>{{ r.what }}</b><span class="quiet">{{ r.when | replace('–', ' to ') }}</span></div></li>{% endfor %}{% endfor %}</ul>{% endcall %}
+
+{% call box('stack', 'The full stack, on its daily walk', '', '') %}<ul class="walk">{% for t in home.stack %}<li><div class="ground">{{ art.dog_svg(loop.index0) }}</div><b>{{ t.tool }}</b>{{ t.where }}</li>{% endfor %}</ul>{% endcall %}
+</div></div></div>

@@ -2,11 +2,11 @@
 {% if not one %}{{ p.brazil_def(brazil) }}{% endif %}
 {% set all = maps + planned %}
 {% set places = all | map(attribute='place') | unique | list %}
-<section class="field head"><div class="in index"><div><h1>Maps</h1><p>{{ site.series }} asks one question about Brazil each Tuesday. {% if all %}Pick a place on the map, or a theme below.{% else %}The first one comes out on Tuesday, 5 January 2027.{% endif %}</p></div>
-<svg viewBox="-20 0 640 {{ brazil.height }}" role="group" aria-label="Places mapped in the series"><use href="#brazil"/>
+<section class="field head"><div class="in{% if all %} index{% endif %}"><div><h1>Maps</h1><p>{{ site.series }} asks one question about Brazil each Tuesday. {% if all %}Pick a place on the map, or a theme below.{% else %}The first one comes out on Tuesday, 5 January 2027.{% endif %}</p></div>
+{% if all %}<svg viewBox="-20 0 640 {{ brazil.height }}" role="group" aria-label="Places mapped in the series"><use href="#brazil"/>
 {% for name in places if name in brazil.places %}{% set at = brazil.places[name] %}{% set left = name in ('Pantanal', 'Palmas', 'Brasília', 'Manaus', 'Recife') %}
 <g class="pin" role="button" tabindex="0" data-pick="place" data-value="{{ name }}" aria-pressed="false"><circle cx="{{ at[0] }}" cy="{{ at[1] }}" r="7"/><text x="{{ at[0] + (-13 if left else 13) }}" y="{{ at[1] + (18 if name == 'Manaus' or name == 'São Paulo' else -4 if name in ('Balbina', 'Rio de Janeiro') else 7) }}"{% if left %} text-anchor="end"{% endif %}>{{ name }}</text></g>
-{% endfor %}</svg></div></section>
+{% endfor %}</svg>{% endif %}</div></section>
 {% if all %}<section class="band"><div class="in"><div class="filters"><h2>{{ site.series }}</h2>
 <div class="row" role="group" aria-label="Theme">{% for t in all | map(attribute='theme') | unique %}<button class="btn" type="button" data-pick="theme" data-value="{{ t }}" aria-pressed="false">{{ t }}</button>{% endfor %}
 {% if 'Brazil' in places %}<button class="btn" type="button" data-pick="place" data-value="Brazil" aria-pressed="false">Whole country</button>{% endif %}</div>
@@ -16,7 +16,7 @@
 {% for m in planned %}<li data-theme="{{ m.theme }}" data-place="{{ m.place }}"><div class="sheet later"><div class="pic">{{ p.shape(m.place, brazil) }}</div><b>{{ m.title }}</b><small>Planned for {{ m.date | day }}</small></div></li>{% endfor %}
 </ul></div></section>{% endif %}
 
-<section class="band"><div class="in"><h2>Essencial, the atlas</h2><p style="margin-top:16px">{{ essencial.count }} more maps of Brazil, in Portuguese and English, with their layers and method. These are the latest six, each with its DOI.</p>
+<section class="band"><div class="in"><h2>Essencial, the atlas</h2><p style="margin-top:8px">{{ essencial.count }} more maps of Brazil, in Portuguese and English, with their layers and method. These are the latest six, each with its DOI.</p>
 <div class="strip">{% for e in essencial.latest %}<a href="https://aikiesan.github.io/essencial-geo/en/maps/{{ e.slug }}/"><img src="{{ img(e.number ~ '.jpg') }}" alt="" loading="lazy"><b>{{ e.title }}</b><span class="quiet">doi.org/{{ e.doi }}</span></a>{% endfor %}</div>
-<div class="row" style="margin-top:28px"><a class="btn" href="https://aikiesan.github.io/essencial-geo/en/">Open Essencial</a></div>
-<p class="quiet" style="margin-top:36px;font-size:15px">Index map: state borders from IBGE, places from GeoNames.</p></div></section>
+<div class="row" style="margin-top:18px"><a class="btn" href="https://aikiesan.github.io/essencial-geo/en/">Open Essencial</a></div>
+{% if all %}<p class="quiet" style="margin-top:24px;font-size:15px">Index map: state borders from IBGE, places from GeoNames.</p>{% endif %}</div></section>
