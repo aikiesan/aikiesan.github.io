@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>CV, {{ site.name }}</title>
+<link rel="stylesheet" href="{{ site.fonts }}">
+<style>
+@page{size:A4;margin:13mm 16mm 11mm}
+:root{--ink:#14181b;--quiet:#4d565b;--rule:#b8c3c8;--title:Alegreya,Georgia,serif}
+*{box-sizing:border-box}h1,h2,p,ul{margin:0;padding:0;list-style:none}
+body{margin:0;color:var(--ink);font:9.6pt/1.32 "Alegreya Sans",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+a{color:#15597f;text-decoration:none}
+h1{font:800 25pt/1 var(--title)}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:10mm}
+.role{color:var(--quiet);margin-top:1.4mm}.reach{text-align:right;line-height:1.4;white-space:nowrap}
+.bar{display:flex;height:3mm;margin:3.5mm 0 3mm}.bar i{flex:1}
+.profile{font:italic 11.6pt/1.32 var(--title);margin-bottom:1mm}
+section{margin-top:3mm}
+h2{font:800 13pt/1.1 var(--title);border-top:.45mm solid var(--ink);padding-top:1.4mm;margin-bottom:.8mm;break-after:avoid}
+li{display:grid;grid-template-columns:23mm 1fr;padding:.62mm 0;break-inside:avoid}
+li>span{color:var(--quiet);font-weight:700}li p{color:var(--quiet)}li p.by{color:var(--ink)}
+.next{break-before:page;margin-top:0}.next~section{margin-top:2.4mm}
+.foot{margin-top:2.5mm;color:var(--quiet);font-size:8.6pt}
+</style></head><body>
+<div class="top"><div><h1>{{ site.name }}</h1><p class="role">{{ home.role | join(', ') }}</p></div>
+<div class="reach"><a href="mailto:{{ site.email }}">{{ site.email }}</a><br><a href="{{ site.base_url }}">{{ site.base_url | replace('https://', '') | replace('.io/', '.io') }}</a><br>
+{% for l in site.links if l.name in ('ORCID', 'Lattes', 'GitHub') %}<a href="{{ l.url }}">{{ l.name }}</a>{{ ' · ' if not loop.last }}{% endfor %}</div></div>
+<div class="bar">{% for c in ['#f3ead0', '#b9dccb', '#6dbbba', '#2f8ba4', '#15597f', '#ef4b2b'] %}<i style="background:{{ c }}"></i>{% endfor %}</div>
+<p class="profile">{{ cv.profile }}</p>
+{% macro rows(s) %}<section><h2>{{ s.title }}</h2><ul>{% for r in s.rows %}<li><span>{{ r.when }}</span><div><b>{{ r.what }}</b>{% if r.more is defined %}<p>{{ r.more }}</p>{% endif %}</div></li>{% endfor %}</ul></section>{% endmacro %}
+{% for s in cv.sections %}{{ rows(s) }}{% endfor %}
+<section class="next"><h2>Software and data</h2><ul>{% for g in data %}{% for i in g['items'] if i.cv is defined %}<li><span>{{ i.cv }}</span><div><b><a href="{{ i.url }}">{{ i.name }}</a></b><p>{{ i.text }}{% if "10." in i.kind or "INPI" in i.kind or "CC" in i.kind %} {{ i.kind }}.{% endif %}</p></div></li>{% endfor %}{% endfor %}</ul></section>
+{% for g in publications if g.group != 'Theses' %}<section><h2>{{ 'Selected conference papers and talks' if g.group.startswith('Conference') else g.group }}</h2><ul>
+{% for i in g['items'] if i.short_cv is not defined %}<li><span>{{ i.year }}</span><div><b>{% if i.url is defined %}<a href="{{ i.url }}">{{ i.title }}</a>{% else %}{{ i.title }}{% endif %}</b><p>{{ i.authors }} <i>{{ i.where }}.</i></p></div></li>{% endfor %}</ul></section>{% endfor %}
+<p class="foot">Based on the {{ cv.updated }}. Titles of publications are in their original language.</p>
+</body></html>

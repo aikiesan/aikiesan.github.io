@@ -180,6 +180,8 @@ def main():
     if a.out.exists():
         shutil.rmtree(a.out)
     shutil.copytree(ROOT / "static/img", a.out / "img")
+    if shared["cv"]["pdf"]:
+        shutil.copy(ROOT / "static" / shared["cv"]["pdf"], a.out)
     left = []
     for key, where, template, title, m in jobs:
         ctx = shared | context(where) | dict(m=m, key=key, title=title, canonical=base + where,

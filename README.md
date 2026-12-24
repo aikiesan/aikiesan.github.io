@@ -27,6 +27,7 @@ Text is in UK English; titles of papers and names of institutions stay as they a
 | Address, email, social links, bought domain | `site.yml` |
 | Colours and typeface | `static/theme.css` (and `fonts` in `site.yml`) |
 | Introduction, large map, dogs, research | `content/home.yml` |
+| CV page and its PDF | `content/cv.yml`, then `python tools/make_cv.py` |
 | A short news item | a new file in `content/news/` |
 | Publications, data, CV | `content/publications.yml`, `data.yml`, `cv.yml` |
 | Coming maps | `content/planned.yml` |
