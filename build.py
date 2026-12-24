@@ -202,8 +202,8 @@ def main():
     if shared["cv"]["pdf"]:
         shutil.copy(ROOT / "static" / shared["cv"]["pdf"], a.out)
     shutil.copytree(ROOT / "static/atlas", a.out / "atlas/img")
-    if site["google"]:
-        shutil.copy(ROOT / "static/googlefded4aef1ad9ec67.html", a.out)
+    for proof in (ROOT / "static").glob("google*.html"):      # Search Console checks these files: keep them
+        shutil.copy(proof, a.out)
     finished = [m for m in maps if not m["draft"]]
     datasets = [m["ld"] for m in finished] + [findable.atlas_dataset(site, m, base) for m in atlas]
     of_atlas = dict(zip((m["slug"] for m in atlas), datasets[len(finished):]))
