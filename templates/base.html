@@ -5,17 +5,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{ title if key == 'home' else title ~ ' | ' ~ site.name }}</title>
-<meta name="description" content="{{ m.ld.description if m else site.description }}">
-{% if m and m.draft %}<meta name="robots" content="noindex">
-{% endif %}
+<meta name="author" content="{{ site.name }}">
+<meta name="robots" content="{{ 'noindex' if m and m.draft else 'max-image-preview:large' }}">{% if key == 'home' and site.google %}
+<meta name="google-site-verification" content="{{ site.google }}">{% endif %}
+<meta name="description" content="{{ summary }}">
 <link rel="canonical" href="{{ canonical }}">
 <link rel="alternate" type="application/rss+xml" title="News" href="{{ up }}rss.xml">
 <meta property="og:title" content="{{ title }}"><meta property="og:url" content="{{ canonical }}">
-<meta property="og:image" content="{{ base }}{{ 'maps/' ~ m.slug ~ '/' ~ m.small if m and m.still_ready else 'img/portrait.jpg' }}">
-{% if m %}
-<meta name="citation_title" content="{{ m.title }}"><meta name="citation_author" content="Cerejo, Lucas Nakamura">
-<meta name="citation_publication_date" content="{{ m.published | replace('-', '/') }}"><meta name="citation_publisher" content="Zenodo">
-{% if m.doi_ready %}<meta name="citation_doi" content="{{ m.doi }}">
+<meta property="og:site_name" content="{{ site.name }}"><meta property="og:type" content="{{ 'article' if m or a else 'website' }}">
+<meta property="og:description" content="{{ summary }}"><meta property="og:locale" content="en_GB">
+<meta property="og:image" content="{{ share }}"><meta name="twitter:card" content="summary_large_image">
+{% set r = m or a %}
+{% if r %}
+<meta name="citation_title" content="{{ m.title if m else a.title_pt ~ ': ' ~ a.subtitle_pt }}"><meta name="citation_author" content="Cerejo, Lucas Nakamura">
+<meta name="citation_publication_date" content="{{ (m.published if m else a.date) | replace('-', '/') }}"><meta name="citation_publisher" content="Zenodo">
+{% if a or m.doi_ready %}<meta name="citation_doi" content="{{ r.doi }}">
+<link rel="cite-as" href="https://doi.org/{{ r.doi }}"><link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
 {% endif %}
 {% endif %}
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 1h24v30H4z' fill='%2314181b'/%3E%3Cpath d='M7 4h18v18H7z' fill='%236dbbba'/%3E%3C/svg%3E">
@@ -26,9 +31,9 @@
 {% endif %}
 </head>
 <body>
-{% if key != 'home' %}{{ c.top(site, url, key) }}{% endif %}
+{% if key != 'home' %}{{ c.top(site, url, 'maps' if a or m or key == 'atlas' else key) }}{% endif %}
 <main>{{ body }}</main>
-{{ c.bottom(site, home, up, one, release) }}
+{{ c.bottom(site, home, up, one, release, url) }}
 <script>{{ js }}</script>
 </body>
 </html>

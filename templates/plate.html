@@ -1,0 +1,16 @@
+{% from 'trail.html' import trail with context %}
+<section class="field band"><div class="in">{{ trail([('Maps', 'maps'), ('Essencial', 'atlas')], a.title) }}
+<figure class="plate"><a href="{{ a.picture }}"><img src="{{ up }}atlas/img/{{ a.slug }}.jpg" alt="{{ a.alt }}" width="1400" height="{{ a.height }}"></a></figure></div></section>
+<section class="band"><div class="in mapview"><div class="side"><h1>{{ a.title }}</h1><p class="find">{{ a.subtitle }}</p><p>{{ a.text }}</p></div>
+<div class="side">{% if a.figures %}<ul class="figures">{% for f in a.figures %}<li><b>{{ f.value }}{{ '' if f.unit == '%' else ' ' }}{{ f.unit }}</b><span>{{ f.what }}</span>{% if f.note %}<span class="quiet">{{ f.note }}</span>{% endif %}</li>{% endfor %}</ul>{% endif %}
+<dl class="facts"><dt>Place</dt><dd>{{ a.area }}</dd><dt>Published</dt><dd>{{ a.date | day }}</dd><dt>Collection</dt><dd>{{ a.collection }}</dd><dt>DOI</dt><dd><a href="https://doi.org/{{ a.doi }}">{{ a.doi }}</a></dd><dt>Licence</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></dd></dl>
+<div class="row"><a class="btn" href="{{ a.page }}">Full page in Essencial</a></div></div></div></section>
+<section class="band"><div class="in"><h2>Files</h2><table><thead><tr><th>File</th><th>What it holds</th><th>Size</th></tr></thead><tbody>
+{% for f in a.files %}<tr><td><a href="{{ f.url }}">{{ f.format | upper }}</a></td><td>{{ f.text }}</td><td>{{ f.size }}</td></tr>{% endfor %}</tbody></table></div></section>
+<section class="band"><div class="in two" style="margin-top:0"><div><h2>Method</h2><p style="margin-top:16px">{{ a.method }}</p><p class="quiet" style="margin-top:12px">Reference system: {{ a.crs }}. The full page has the steps and the limits.</p></div>
+<div><h2>Sources</h2><ul class="prose">{% for s in a.sources %}<li>{% if s.url %}<a href="{{ s.url }}">{{ s.name }}</a>{% else %}{{ s.name }}{% endif %}</li>{% endfor %}</ul></div></div></section>
+<section class="field band"><div class="in"><h2>How to cite</h2>
+<div class="cite"><p id="cite-{{ a.number }}">{{ a.citation }}</p><button class="btn" type="button" data-copy="cite-{{ a.number }}">Copy citation</button></div>
+<div class="cite"><pre id="bib-{{ a.number }}">{{ a.bibtex }}</pre><button class="btn" type="button" data-copy="bib-{{ a.number }}">Copy BibTeX</button></div></div></section>
+<section class="band" lang="pt-BR"><div class="in"><h2>{{ a.title_pt }}</h2><p style="margin-top:6px"><i>{{ a.subtitle_pt }}</i></p><p style="margin-top:12px">{{ a.text_pt }}</p></div></section>
+{% if a.near %}<section class="band"><div class="in"><h2>More from {{ a.collection }}</h2><div class="strip">{% for n in a.near %}<a href="{{ url(n.slug) }}"><img src="{{ up }}atlas/img/{{ n.slug }}-small.jpg" alt="" loading="lazy"><b>{{ n.title }}</b></a>{% endfor %}</div></div></section>{% endif %}

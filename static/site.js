@@ -3,8 +3,11 @@
   const cards = [...document.querySelectorAll('.gallery li')];
   const picks = [...document.querySelectorAll('[data-pick]')];
   const on = { theme: '', place: '' };
+  const plain = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const box = document.getElementById('search');
+  let words = [];
   const apply = () => {
-    for (const c of cards) c.hidden = !!((on.theme && c.dataset.theme !== on.theme) || (on.place && c.dataset.place !== on.place));
+    for (const c of cards) c.hidden = !!((words.length && !words.every(w => plain(c.dataset.find || '').includes(w))) || (on.theme && c.dataset.theme !== on.theme) || (on.place && c.dataset.place !== on.place));
     for (const p of picks) p.setAttribute('aria-pressed', String(p.dataset.value === on[p.dataset.pick]));
     const shown = cards.filter(c => !c.hidden), n = shown.length, later = shown.filter(c => c.querySelector('.later')).length;
     const out = document.getElementById('shown');
@@ -15,6 +18,7 @@
     p.addEventListener('click', () => pick(p));
     if (p.tagName !== 'BUTTON') p.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(p); } });
   }
+  box?.addEventListener('input', () => { words = plain(box.value).split(/\s+/).filter(Boolean); apply(); });
   if (picks.length) apply();
 
   // Copy buttons on the citation.

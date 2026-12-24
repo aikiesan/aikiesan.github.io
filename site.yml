@@ -6,6 +6,17 @@ series: Weekly Map 2027
 email: lucasnc@unicamp.br
 fonts: "https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..900;1,400..900&family=Alegreya+Sans:wght@400;500;700&display=swap"
 show_planned: false   # true lists coming maps from content/planned.yml (title, date and the other card fields)
+title: Lucas Nakamura Cerejo, maps and open data of Brazil
+google: "6AO0_cB4UqZfjnteowBYa91HsgxbVIKEzjuA9TSsPCQ"   # Search Console tag; it belongs to the owner's Google account
+topics: [Web GIS, Cartography, Geoprocessing, Spatial data, Urban planning, Biogas, Bioenergy, Open data, Brazil]
+alumni: [PUC-Campinas, Universidade São Francisco]
+summaries:   # what search results show under each page's title
+  news: "News from Lucas Nakamura Cerejo: a new map of Brazil every Tuesday in 2027, talks, data sets and publications."
+  maps: "Maps of Brazil with open data: one question a week, answered with a map, its data, its code and a DOI, by Lucas Nakamura Cerejo."
+  atlas: "Search maps of Brazil on energy, biogas, farming, income, favelas, water and relief. Free data in GeoPackage and CSV, each map with a DOI."
+  publications: "Articles, conference papers, talks and theses by Lucas Nakamura Cerejo on cities, health, land use and bioenergy in Brazil."
+  data: "Open data sets, software and a full catalogue of maps of Brazil by Lucas Nakamura Cerejo, with DOIs and citations."
+  cv: "CV of Lucas Nakamura Cerejo, postdoctoral researcher at UNICAMP: web GIS, spatial data, urban planning and bioenergy."
 description: >-
   Lucas Nakamura Cerejo, architect, urban planner and spatial data researcher at UNICAMP.
   Publications, maps of Brazil, open data, weekly news and CV.

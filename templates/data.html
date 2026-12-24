@@ -1,3 +1,8 @@
 <section class="field head"><div class="in"><h1>Data and code</h1><p>Open the files, check the numbers, build something else.</p></div></section>
 <section class="band"><div class="in">{% for g in data %}<div class="sec"><h2>{{ g.group }}</h2><ul class="list wide">
-{% for i in g['items'] %}<li><b><a href="{{ url(i.page) if i.page is defined else i.url }}">{{ i.name }}</a></b><p>{{ i.text }}</p><span class="quiet">{{ i.kind }}</span></li>{% endfor %}</ul></div>{% endfor %}</div></section>
+{% for i in g['items'] %}<li><b><a href="{{ url(i.page) if i.page is defined else i.url }}">{{ i.name }}</a></b><p>{{ i.text }}</p><span class="quiet">{{ i.kind }}</span></li>{% endfor %}</ul></div>{% endfor %}<div class="sec"><h2>The whole catalogue</h2><p style="margin-top:8px">{{ maps | length + atlas | length }} maps with a DOI, in one file. Take the format you need.</p>
+<ul class="list wide"><li><b><a href="{{ up }}catalogue.csv">catalogue.csv</a></b><p>A table: title, place, theme, date, DOI, licence, page and citation.</p><span class="quiet">For a spreadsheet, R or Python</span></li>
+<li><b><a href="{{ up }}catalogue.json">catalogue.json</a></b><p>The same maps with description, method, sources and every file address.</p><span class="quiet">schema.org Dataset</span></li>
+<li><b><a href="{{ up }}references.bib">references.bib</a></b><p>One reference for each map, ready for Zotero or LaTeX.</p><span class="quiet">BibTeX</span></li></ul></div>
+<div class="sec"><h2>How to cite</h2><p style="margin-top:8px">Used one map or its data? Cite that map: every map page has its citation and DOI. For the collection as a whole, use this line.</p>
+<div class="cite"><p id="cite-site">{{ site_citation }}</p><button class="btn" type="button" data-copy="cite-site">Copy citation</button></div></div></div></section>

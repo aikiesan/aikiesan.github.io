@@ -1,0 +1,9 @@
+{% from 'trail.html' import trail with context %}
+<section class="field head"><div class="in">{{ trail([('Maps', 'maps')], 'Essencial') }}<h1>Essencial, the atlas</h1><p>{{ atlas | length }} maps of Brazil, each with its data, method and DOI. Search them, or pick a theme.</p></div></section>
+<section class="band"><div class="in"><div class="filters">
+<label class="find-box"><span>Search the maps</span><input id="search" type="search" placeholder="firewood, favelas, Bahia..." autocomplete="off"></label>
+<div class="row" role="group" aria-label="Theme">{% for t in atlas | map(attribute='theme') | unique %}<button class="btn" type="button" data-pick="theme" data-value="{{ t }}" aria-pressed="false">{{ t }}</button>{% endfor %}</div>
+<p id="shown" class="quiet" aria-live="polite"></p></div>
+<ul class="gallery small">
+{% for a in atlas %}<li data-theme="{{ a.theme }}" data-place="{{ a.area }}" data-find="{{ [a.title, a.subtitle, a.title_pt, a.area, a.collection, a.theme, a.tags | join(' ')] | join(' ') }}"><a href="{{ url(a.slug) }}"><img src="{{ up }}atlas/img/{{ a.slug }}-small.jpg" alt="" width="480" height="{{ a.small_height }}" loading="lazy"><b>{{ a.title }}</b><span>{{ a.subtitle }}</span><small>{{ a.area }}</small></a></li>
+{% endfor %}</ul></div></section>

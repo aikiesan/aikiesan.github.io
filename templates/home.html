@@ -15,8 +15,8 @@
 
 {% call box('maps', 'Latest maps', 'maps', 'All maps') %}{% set ready = maps | rejectattr('draft') | list %}<ul class="tiles">
 {% for m in ready[:3] %}<li><a href="{{ url(m.slug) }}">{% if m.still_ready and not one %}<img src="{{ up }}maps/{{ m.slug }}/{{ m.card }}" alt="">{% else %}{{ p.shape(m.place, brazil) }}{% endif %}<b>{{ m.title }}</b></a></li>{% endfor %}
-{% for e in essencial.latest[:3 - ready[:3] | length] %}<li><a href="https://doi.org/{{ e.doi }}"><img src="{{ img(e.number ~ '-map.jpg') }}" alt=""><b>{{ e.title }}</b></a></li>{% endfor %}</ul>
-<p class="quiet">{% if ready %}A new one every Tuesday in 2027.{% else %}From Essencial, the atlas.{% endif %}</p>{% endcall %}
+{% for e in atlas[:3 - ready[:3] | length] %}<li><a href="{{ url(e.slug) }}"><img src="{{ img(e.number ~ '-map.jpg') }}" alt=""><b>{{ e.title }}</b></a></li>{% endfor %}</ul>
+<p class="quiet">A new one every Tuesday in 2027. <a href="{{ url('atlas') }}">Search {{ atlas | length }} more in Essencial</a></p>{% endcall %}
 
 {% call box('publications', 'Publications', 'publications', 'All publications') %}<ul class="lines">{% set picks = namespace(all=[]) %}{% for g in publications %}{% set picks.all = picks.all + g['items'] | selectattr('home', 'defined') | list %}{% endfor %}{% for i in picks.all | sort(attribute='year', reverse=true) %}<li><div>{% if i.url is defined %}<a href="{{ i.url }}"><b>{{ i.title }}</b></a>{% else %}<b>{{ i.title }}</b>{% endif %}<span class="quiet">{{ i.where }}{% if i.year | string not in i.where %}, {{ i.year }}{% endif %}</span></div></li>{% endfor %}</ul>{% endcall %}
 

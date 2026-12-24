@@ -17,7 +17,7 @@
 {% for m in planned %}<li data-theme="{{ m.theme }}" data-place="{{ m.place }}"><div class="sheet later"><div class="pic">{{ p.shape(m.place, brazil) }}</div><b>{{ m.title }}</b><small>Planned for {{ m.date | day }}</small></div></li>{% endfor %}
 </ul></div></section>{% endif %}
 
-<section class="band"><div class="in"><h2>Essencial, the atlas</h2><p style="margin-top:8px">{{ essencial.count }} more maps of Brazil, in Portuguese and English, with their layers and method. These are the latest six, each with its DOI.</p>
-<div class="strip">{% for e in essencial.latest %}<a href="https://aikiesan.github.io/essencial-geo/en/maps/{{ e.slug }}/"><img src="{{ img(e.number ~ '.jpg') }}" alt="" loading="lazy"><b>{{ e.title }}</b><span class="quiet">doi.org/{{ e.doi }}</span></a>{% endfor %}</div>
-<div class="row" style="margin-top:18px"><a class="btn" href="https://aikiesan.github.io/essencial-geo/en/">Open Essencial</a></div>
+<section class="band"><div class="in"><h2><a href="{{ url('atlas') }}">Essencial, the atlas</a></h2><p style="margin-top:8px">My first atlas of Brazil, in Portuguese and English. {{ atlas | length }} of its maps are here, each with its data, method and DOI. These are the latest six.</p>
+<div class="strip">{% for e in atlas[:6] %}<a href="{{ url(e.slug) }}"><img src="{{ up }}atlas/img/{{ e.slug }}-small.jpg" alt="" loading="lazy"><b>{{ e.title }}</b><span class="quiet">doi.org/{{ e.doi }}</span></a>{% endfor %}</div>
+<div class="row" style="margin-top:18px"><a class="btn" href="{{ url('atlas') }}">Search all {{ atlas | length }} maps</a><a class="btn" href="https://aikiesan.github.io/essencial-geo/en/">Open Essencial</a></div>
 {% if pins %}<p class="quiet" style="margin-top:24px;font-size:15px">Index map: state borders from IBGE, places from GeoNames.</p>{% endif %}</div></section>

@@ -1,0 +1,3 @@
+{% macro trail(steps, here) %}
+<nav class="trail" aria-label="Breadcrumb"><a href="{{ url('home') }}">Home</a>{% for name, page in steps %}<a href="{{ url(page) }}">{{ name }}</a>{% endfor %}<span aria-current="page">{{ here }}</span></nav>
+{% endmacro %}

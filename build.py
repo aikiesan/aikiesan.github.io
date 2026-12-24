@@ -20,14 +20,16 @@ from pathlib import Path
 import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from markupsafe import Markup, escape
+from PIL import Image
 
 import art
+import findable
 
 ROOT = Path(__file__).parent
 TODO = re.compile(r"\[\[(.+?)\]\]")
 LICENCES = {"creativecommons.org/licenses/by/4.0": "CC BY 4.0", "opendatacommons.org/licenses/odbl": "ODbL",
             "opensource.org/licenses/MIT": "MIT", "gnu.org/licenses/gpl-3.0": "GPL-3.0"}
-PAGES = {"home": "", "news": "news/", "maps": "maps/", "publications": "publications/", "data": "data/", "cv": "cv/"}
+PAGES = {"home": "", "news": "news/", "maps": "maps/", "publications": "publications/", "data": "data/", "cv": "cv/", "atlas": "atlas/"}
 
 
 def read(name):
@@ -114,6 +116,21 @@ def load_map(folder, base):
             "draft": w["status"] != "final"}
 
 
+def load_atlas():
+    """Maps of Essencial, brought in by tools/import_essencial.py."""
+    maps = json.loads((ROOT / "content/atlas.json").read_text())["maps"]
+    for m in maps:
+        with Image.open(ROOT / f"static/atlas/{m['slug']}.jpg") as im:
+            m["height"], m["small_height"] = im.height, round(480 * im.height / im.width)
+        m["picture"] = next(f["url"] for f in m["files"] if f["format"] == "png")
+        m |= findable.cite_atlas(m)
+    for m in maps:
+        same = [n for n in maps if n["collection"] == m["collection"]]
+        i = same.index(m)
+        m["near"] = (same[i + 1:] + same[:i])[:6]
+    return maps
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--release", action="store_true")
@@ -142,6 +159,9 @@ def main():
     if unknown:
         sys.exit(f"Add these places to tools/geo.py: {', '.join(sorted(unknown))}")
 
+    atlas = load_atlas()
+    plates = {m["slug"] for m in atlas}
+
     def context(where):
         """Links that work at the root, in a subfolder and in the one-file preview."""
         up = "../" * where.count("/")
@@ -149,7 +169,7 @@ def main():
             key = page if page in PAGES else None
             if one:
                 return f"#{key or page}"
-            return (up + (PAGES[key] if key else f"maps/{page}/")) or "./"
+            return (up + (PAGES[key] if key else f"atlas/{page}/" if page in plates else f"maps/{page}/")) or "./"
         def img(name):
             if one:
                 return "data:image/jpeg;base64," + base64.b64encode((ROOT / "static/img" / name).read_bytes()).decode()
@@ -161,21 +181,17 @@ def main():
     env.filters |= {"mark": mark, "day": day}
     shared = dict(site=site, home=read("home"), publications=read("publications"), data=read("data"), cv=read("cv"),
                   maps=maps, planned=planned, news=news, brazil=brazil, one=one, base=base, release=a.release,
-                  essencial=json.loads((ROOT / "content/essencial.json").read_text()), art=art,
+                  atlas=atlas, art=art, site_citation=f"Cerejo, L. N. ({date.today().year}). Maps and open data of Brazil. {base}",
                   css=Markup((ROOT / "static/theme.css").read_text() + (ROOT / "static/style.css").read_text()),
                   js=Markup((ROOT / "static/site.js").read_text()))
-    person = {"@context": "https://schema.org", "@type": "Person", "name": site["name"], "url": base,
-              "email": site["email"], "jobTitle": "Postdoctoral researcher",
-              "affiliation": {"@type": "Organization", "name": "NIPE, University of Campinas (UNICAMP)"},
-              "sameAs": [x["url"] for x in site["links"] if x["url"]]}
-    titles = {"home": site["name"], "news": "News", "maps": "Maps", "publications": "Publications",
-              "data": "Data and code", "cv": "CV"}
+    titles = {"home": site["title"], "news": "News", "maps": "Maps of Brazil", "publications": "Publications",
+              "data": "Data and code", "cv": "CV", "atlas": "Essencial, an atlas of Brazil"}
     jobs = [(k, PAGES[k], f"{k}.html", titles[k], None) for k in PAGES]
     jobs += [(m["slug"], f"maps/{m['slug']}/", "map.html", m["title"], m) for m in maps]
 
     if one:
         ctx = shared | context("") | {"release": False}
-        parts = [(key, env.get_template(t).render(ctx | {"m": m, "key": key})) for key, _, t, _, m in jobs]
+        parts = [(key, env.get_template(t).render(ctx | {"m": m, "a": None, "key": key})) for key, _, t, _, m in jobs if key != "atlas"]
         a.preview.write_text(env.get_template("preview.html").render(ctx | {"parts": [(k, Markup(p)) for k, p in parts]}))
         print("preview:", a.preview, f"{a.preview.stat().st_size / 1e6:.2f} MB")
         return
@@ -185,10 +201,50 @@ def main():
     shutil.copytree(ROOT / "static/img", a.out / "img")
     if shared["cv"]["pdf"]:
         shutil.copy(ROOT / "static" / shared["cv"]["pdf"], a.out)
+    shutil.copytree(ROOT / "static/atlas", a.out / "atlas/img")
+    if site["google"]:
+        shutil.copy(ROOT / "static/googlefded4aef1ad9ec67.html", a.out)
+    finished = [m for m in maps if not m["draft"]]
+    datasets = [m["ld"] for m in finished] + [findable.atlas_dataset(site, m, base) for m in atlas]
+    of_atlas = dict(zip((m["slug"] for m in atlas), datasets[len(finished):]))
+    jobs += [(m["slug"], f"atlas/{m['slug']}/", "plate.html", f"{m['title']}, map of {m['area']}", m) for m in atlas]
+
+    def structured(key, where, m, title):
+        """The page's schema.org data."""
+        top = (site["name"], "")
+        if key == "home":
+            return findable.graph({"@type": "ProfilePage", "url": base, "mainEntity": findable.person(site)},
+                                  {"@type": "WebSite", "name": site["name"], "url": base})
+        if key in of_atlas:
+            return findable.graph(of_atlas[key], findable.crumbs(base, top, ("Maps", "maps/"), ("Essencial", "atlas/"), (m["title"], where)),
+                                  findable.picture(site, f"{base}atlas/img/{key}.jpg", base + where, m["alt"]))
+        if m:
+            film = m["video_ready"] and {
+                "@type": "VideoObject", "name": m["title"], "description": m["sentence"], "uploadDate": m["date"] + "T09:00:00-03:00",
+                "thumbnailUrl": f"{base}{where}{m['small']}", "contentUrl": f"{base}{where}{m['video']}"}
+            return findable.graph({k: v for k, v in m["ld"].items() if k != "@context"},
+                                  findable.crumbs(base, top, ("Maps", "maps/"), (m["title"], where)),
+                                  m["still_ready"] and findable.picture(site, f"{base}{where}{m['still']}", base + where, m["alt"]), film)
+        trail = findable.crumbs(base, top, *([("Maps", "maps/")] if key == "atlas" else []), (title, where))
+        if key == "publications":
+            return findable.graph(trail, *[findable.article(site, i, g["group"]) for g in shared["publications"] for i in g["items"]])
+        if key == "data":
+            return findable.graph(trail, {k: v for k, v in findable.catalogue(site, base, []).items() if k not in ("@context", "dataset")}
+                                  | {"description": site["summaries"]["data"]})
+        return findable.graph(trail)
+
     left = []
     for key, where, template, title, m in jobs:
-        ctx = shared | context(where) | dict(m=m, key=key, title=title, canonical=base + where,
-                                             ld=script_json(m["ld"] if m else person) if m or key == "home" else None)
+        plate = m if key in plates else None
+        m = None if plate else m
+        summary = (findable.short(plate["text"]) if plate else findable.short(f"{m['sentence']} {m['finding']}") if m
+                   else site["summaries"].get(key, site["description"]))
+        share = (f"atlas/img/{key}.jpg" if plate else f"maps/{key}/{m['small']}" if m and m["still_ready"]
+                 else "img/hero.jpg" if key in ("maps", "atlas", "data") else "img/portrait.jpg")
+        # An Essencial map has its main page in the atlas: one address for search engines, no copies.
+        ctx = shared | context(where) | dict(m=m, a=plate, key=key, title=title, canonical=plate["page"] if plate else base + where,
+                                             summary=summary, share=base + share,
+                                             ld=script_json(findable.clean(structured(key, where, plate or m, title))))
         body = Markup(env.get_template(template).render(ctx))
         html = env.get_template("base.html").render(ctx | {"body": body})
         left += [f"{where or 'home'}: {t}" for t in re.findall(r"<mark[^>]*>(.+?)</mark>", html)]
@@ -210,8 +266,10 @@ def main():
         for n in news if not n["draft"])
     (a.out / "rss.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>{escape(site["name"])}: news</title>'
                                    f'<link>{base}news/</link><description>{escape(site["description"])}</description>{items}</channel></rss>')
-    (a.out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-                                       + "".join(f"<url><loc>{base}{j[1]}</loc></url>" for j in jobs if not (j[4] and j[4]["draft"])) + "</urlset>")
+    latest = max([m["date"] for m in finished] + [m["date"] for m in atlas])
+    pages = [(base + PAGES[k], latest if k in ("home", "news", "maps", "data") else None, []) for k in PAGES]
+    pages += [(f"{base}maps/{m['slug']}/", m["date"], [f"{base}maps/{m['slug']}/{m['still']}"] if m["still_ready"] else []) for m in finished]
+    findable.write(a.out, site, base, finished, atlas, findable.clean(datasets), pages)
     (a.out / ".nojekyll").touch()
     if site["domain"]:
         (a.out / "CNAME").write_text(site["domain"] + "\n")

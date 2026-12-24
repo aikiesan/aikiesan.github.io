@@ -20,6 +20,18 @@ Plain HTML made by one Python script. No database.
 (finding, method, limits, theme, place). Files over 50 MB should stay on Zenodo: give them a
 `contentUrl` in `distribution`.
 
+## Essencial maps
+
+`python tools/import_essencial.py path/to/essencial-geo` brings in the maps of
+[Essencial](https://github.com/aikiesan/essencial-geo) that are published and have a DOI: texts and light
+pictures only, the data files stay there. Each page here names its Essencial page as the main address, so
+search engines see one page per map and not two.
+
+## For search engines and other software
+
+`findable.py` writes `sitemap.xml`, `robots.txt`, `llms.txt`, the catalogue (`catalogue.json`,
+`catalogue.csv`, `references.bib`) and the schema.org data in each page, all from the same content.
+
 Text is in UK English; titles of papers and names of institutions stay as they are.
 
 ## Where things are
