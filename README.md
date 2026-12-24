@@ -14,6 +14,7 @@ Plain HTML made by one Python script. No database.
 2. Run `python tools/small_pictures.py maps/<folder>` for the light pictures.
 3. Fill in every `[[blank]]` and set `"status": "final"`.
 4. Push. The map page, the Maps page, the home page, the news and the RSS feed update themselves.
+5. Once the post is out, add its address as `"linkedin"` in the `weekly_map` part of `metadata.json` and push again.
 
 `metadata.json` is a schema.org Dataset, plus one block, `weekly_map`, with what only the page needs
 (finding, method, limits, theme, place). Files over 50 MB should stay on Zenodo: give them a

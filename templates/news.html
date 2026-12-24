@@ -4,6 +4,6 @@
 <section class="band"><div class="in"><ul class="feed long">
 {% for n in news %}<li><time datetime="{{ n.date }}">{{ n.date | day(n.date_text if n.date_text is defined else None) }}</time>
 <div class="what"><h2>{% if n.map %}<a href="{{ url(n.map.slug) }}">{{ n.title }}</a>{% else %}{{ n.title }}{% endif %}</h2><p>{{ n.text | mark }}</p>
-{% if n.map %}<div class="links"><a href="{{ url(n.map.slug) }}">Map, data and citation</a></div>{% elif n.links is defined %}{{ p.out(n.links, url) }}{% endif %}</div>
+{% if n.map %}<div class="links"><a href="{{ url(n.map.slug) }}">Map, data and citation</a>{% if n.map.linkedin %}<a href="{{ n.map.linkedin }}">See the LinkedIn post</a>{% endif %}</div>{% elif n.links is defined %}{{ p.out(n.links, url) }}{% endif %}</div>
 {% if n.map %}<div>{{ p.sheet(n.map, brazil, up, one) }}</div>{% elif n.image is defined %}<img src="{{ img(n.image) }}" alt="{{ n.alt }}" loading="lazy">{% endif %}</li>
 {% endfor %}</ul></div></section>

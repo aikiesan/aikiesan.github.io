@@ -3,7 +3,7 @@
 <section class="field band"><div class="in mapview">{{ p.sheet(m, brazil, up, one, video=True) }}
 <div class="side"><h1>{{ m.title }}</h1><p class="find">{{ m.sentence }}</p><p>{{ m.finding | mark }}</p>
 <dl class="facts"><dt>Place</dt><dd>{{ m.place_name }}</dd><dt>Years</dt><dd>{{ m.coverage | mark }}</dd><dt>{{ 'Published' if m.published == m.date else 'Map of the week' }}</dt><dd>{{ m.date | day }}</dd>{% if m.published != m.date %}<dt>Data published</dt><dd>{{ m.published | day }}</dd>{% endif %}<dt>DOI</dt><dd>{% if m.doi_ready %}<a href="https://doi.org/{{ m.doi }}">{{ m.doi }}</a>{% else %}{{ m.doi | mark }}{% endif %}</dd></dl>
-<div class="row"><a class="btn" href="{{ url('maps') }}">All maps</a></div></div></div></section>
+<div class="row">{% if m.linkedin %}<a class="btn" href="{{ m.linkedin }}">See the LinkedIn post</a>{% endif %}<a class="btn" href="{{ url('maps') }}">All maps</a></div></div></div></section>
 <section class="band"><div class="in"><h2>Files</h2><table><thead><tr><th>File</th><th>What it holds</th><th>Licence</th><th>Size</th></tr></thead><tbody>
 {% for f in m.files %}<tr><td>{% if f.href %}<a href="{{ f.href }}">{{ f.name }}</a>{% elif f.local and not one %}<a href="{{ f.name }}" download>{{ f.name }}</a>{% else %}{{ f.name }}{% endif %}</td><td>{{ f.description }}</td><td>{{ f.licence }}</td><td>{% if f.local or f.href %}{{ f.size }}{% else %}<mark>file to come</mark>{% endif %}</td></tr>{% endfor %}
 <tr><td>{% if one %}metadata.json{% else %}<a href="metadata.json">metadata.json</a>{% endif %}</td><td>The facts on this page, for software to read</td><td>CC BY 4.0</td><td></td></tr></tbody></table></div></section>
