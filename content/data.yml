@@ -1,0 +1,12 @@
+- group: Data sets
+  items:
+    - {name: Weekly Map 2027, text: "From 5 January 2027, one record a week: the values on the map, the code and a DOI.", kind: "CC BY 4.0, streets under ODbL", page: maps}
+    - {home: true, name: Essencial, text: "An atlas of Brazil in Portuguese and English. Each map comes with GeoPackage layers and its method.", kind: CC BY 4.0, url: "https://aikiesan.github.io/essencial-geo/en/"}
+    - {home: true, name: PILAR-2b data set, text: "The data set behind the São Paulo version of the platform, in UNICAMP’s research data repository.", kind: "doi.org/10.25824/redu/F36WP9", url: "https://doi.org/10.25824/redu/F36WP9"}
+- group: Software
+  items:
+    - {home: true, name: PILAR-2b, text: "Open web GIS for the biogas potential of farm, livestock and urban residues in Brazil.", kind: "GPL-3.0, INPI BR512026003115-0", url: "https://github.com/aikiesan/Pilar-2b"}
+    - {name: CP2B Maps, text: "The first version of the platform, for the 645 municipalities of São Paulo.", kind: "INPI BR512025006374-1", url: "https://github.com/aikiesan/cp2b_maps"}
+    - {name: Biomass Brasil Pipeline, text: "Compares MapBiomas with IBGE farm statistics, municipality by municipality.", kind: Python, url: "https://github.com/aikiesan/Biomass_Brasil_Pipeline"}
+    - {name: Panorama SDG, text: "World map of architecture projects for the 2030 Agenda, for the International Union of Architects.", kind: "React, Leaflet, FastAPI", url: "https://github.com/aikiesan/Panorama_SDGs"}
+    - {home: true, name: SDG Toolbox, text: "Helps architects check a project against the Sustainable Development Goals.", kind: Web app, url: "https://github.com/aikiesan/SDG_Toolbox"}

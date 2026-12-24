@@ -1,0 +1,21 @@
+- group: Journal articles
+  items:
+    - {year: 2024, authors: "Bueno, L. M. M.; Vaz, M. A.; Cerejo, L. N.", title: "O descarte urbano proveniente da construção civil e sua relação com a saúde pública", where: "Revista Nacional de Gerenciamento de Cidades, v. 12, n. 86, p. 595–607", url: "https://doi.org/10.17271/23188472128620245326"}
+    - {home: true, year: 2024, authors: "Cerejo, L. N.; Bueno, L. M. M.", title: "Dengue e Covid-19 em Campinas: epidemiologia e dinâmicas urbanas", where: "Baru, v. 10, e14990", url: "https://seer.pucgoias.edu.br/index.php/baru/article/view/14990"}
+    - {year: 2022, authors: "Cerejo, L. N.; Bueno, L. M. M.", title: "Análise do processo de expansão urbana de Bragança Paulista: o uso e ocupação do solo em microbacias hidrográficas e as geotecnologias", where: "Risco, v. 20, p. 1–20", url: "https://doi.org/10.11606/1984-4506.risco.2022.191813"}
+    - {home: true, year: 2022, authors: "Cerejo, L. N.; Bueno, L. M. M.", title: "Fragmentação, dispersão e segregação: urbanização do meio rural em Bragança Paulista/SP (1970–2018)", where: "Pós, FAUUSP, v. 29, e198074", url: "https://revistas.usp.br/posfau/article/download/198074/189590/596114"}
+    - {home: true, year: 2022, authors: "Cerejo, L. N.; Bueno, L. M. M.", title: "Focal groups in the study of dengue and Covid-19: a methodological tool for approaching the territory", where: "Revista Univap, v. 28, n. 60", url: "https://doi.org/10.18066/revistaunivap.v28i60.4412"}
+- group: Book chapter
+  items:
+    - {year: 2026, authors: "Bueno, L. M. M.; Cerejo, L. N.", title: "Meio ambiente urbano negligenciado e a saúde pública: a urgência do planejamento integrado", where: "In: Convergência socioecológica. Rio de Janeiro: Bambual Editora, p. 161–174"}
+- group: Conference papers and talks
+  items:
+    - {home: true, year: 2026, authors: "Cerejo, L. N.; Aguiar, A. B. S.; Moraes, B. S.; Lamparelli, R. A. C.", title: "PILAR-2b: an open geospatial pipeline for biogas potential assessment in institutionally fragmented data environments", where: "FOSS4G Europe 2026, Timișoara", url: "https://talks.osgeo.org/foss4g-europe-2026/talk/VJT8JW/"}
+    - {year: 2025, authors: "Cerejo, L. N.; Lamparelli, R. A. C.", title: "Dynamic literature-validated WebGIS for agricultural biogas assessment: a multi-scale regional planning platform", where: "FAPESP Interdisciplinary School 2025, São Paulo"}
+    - {year: 2024, authors: "Cerejo, L. N.; Bueno, L. M. M.", title: "Comparative analysis of Covid-19 pandemic responses: urban dynamics, governance strategies, and socio-spatial inequalities in Brazil and South Korea", where: "31st International Seminar on Urban Form, São Paulo"}
+    - {year: 2023, authors: "Cerejo, L. N.; Bueno, L. M. M.; Costa, C. P.; Samora, P. R.", title: "Despejos durante a pandemia de Covid-19 e o direito à moradia, a atuação da Campanha Nacional Despejo Zero", where: "XX ENANPUR, Belém"}
+    - {year: 2021, authors: "Cerejo, L. N.; Bueno, L. M. M.", title: "Exclusão e auto-segregação, uma leitura da urbanização dispersa a partir do território de Bragança Paulista/SP", where: "27th World Congress of Architects, UIA2021RIO", url: "https://acsa-arch.org/proceedings/International%20Proceedings/ACSA.Intl.2021/ACSA.Intl.2021.14.pdf"}
+- group: Theses
+  items:
+    - {year: 2025, authors: "Cerejo, L. N.", title: "O lugar da saúde e a saúde do lugar: dengue, Covid-19 e urbanização", where: "PhD, PUC-Campinas. Supervisor: Laura Machado de Mello Bueno"}
+    - {year: 2021, authors: "Cerejo, L. N.", title: "O fenômeno da urbanização dispersa e seu impacto ambiental no Sistema Cantareira: um olhar sobre o território de Bragança Paulista/SP", where: "Master’s, PUC-Campinas. Supervisor: Laura Machado de Mello Bueno"}

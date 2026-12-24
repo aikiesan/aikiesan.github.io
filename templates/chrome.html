@@ -1,0 +1,20 @@
+{% macro legend(url, key) %}
+<nav class="legend" aria-label="Main">
+{% for k, name, note in [('maps', 'Maps', 'a new one every Tuesday'), ('news', 'News', 'what happened lately'), ('publications', 'Publications', 'papers, talks, theses'), ('data', 'Data and code', 'open, with a DOI'), ('cv', 'CV', 'short and long')] %}
+<a href="{{ url(k) }}" style="--c:var(--r{{ loop.index }})"{% if key == k %} aria-current="page"{% endif %}>{{ name }}<small>{{ note }}</small></a>
+{% endfor %}<a href="{{ '#contact' }}" style="--c:var(--r6)" data-stay>Reach out<small>write to me</small></a></nav>
+{% endmacro %}
+
+{% macro top(site, url, key) %}
+<header><div class="in"><a class="me" href="{{ url('home') }}">{{ site.name }}</a>{{ legend(url, key) }}</div></header>
+{% endmacro %}
+
+{% macro bottom(site, home, up, one, release) %}
+<footer id="contact"><div class="in"><div><h2>Reach out</h2>
+<p>For a talk, a data question, a collaboration or, yes, a quick map.</p>
+<a class="mail" href="mailto:{{ site.email }}">{{ site.email }}</a>
+<div class="links">{% for l in site.links %}{% if l.url %}<a href="{{ l.url }}" rel="me">{{ l.name }}</a>{% elif not release %}<span>{{ l.name }}: <mark>{{ l.todo }}</mark></span>{% endif %}{% endfor %}
+{% if one %}<span>RSS feed</span>{% else %}<a href="{{ up }}rss.xml">RSS feed</a>{% endif %}</div></div>
+<div><div lang="pt-BR"><h2>Em português</h2><p style="margin-top:10px">{{ home.portuguese }}</p></div>
+<p class="small">Text and maps are free to reuse with credit, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Photographs are not included.</p></div></div></footer>
+{% endmacro %}

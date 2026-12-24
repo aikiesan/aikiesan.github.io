@@ -1,0 +1,101 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "[[title]]",
+  "description": "[[what the data set holds, 50 to 5000 characters]]",
+  "creator": {
+    "@type": "Person",
+    "name": "Lucas Nakamura Cerejo",
+    "sameAs": "https://orcid.org/0000-0002-9292-2752"
+  },
+  "datePublished": "2027-01-05",
+  "identifier": "[[DOI]]",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "isAccessibleForFree": true,
+  "keywords": [
+    "Brazil"
+  ],
+  "spatialCoverage": {
+    "@type": "Place",
+    "name": "[[place, state, Brazil]]"
+  },
+  "temporalCoverage": "[[first year]]/[[last year]]",
+  "variableMeasured": [
+    {
+      "@type": "PropertyValue",
+      "name": "[[variable]]",
+      "unitText": "[[unit]]"
+    }
+  ],
+  "citation": "Cerejo, L. N. (2027). [[title]] [Map and data set]. Zenodo. https://doi.org/[[DOI]]",
+  "isBasedOn": [
+    "[[address of the source]]"
+  ],
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "name": "map.png",
+      "description": "Still map",
+      "encodingFormat": "image/png",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "map.mp4",
+      "description": "Animation",
+      "encodingFormat": "video/mp4",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "data.csv",
+      "description": "The values drawn on the map",
+      "encodingFormat": "text/csv",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "data.gpkg",
+      "description": "The same values as map layers",
+      "encodingFormat": "application/geopackage+sqlite3",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "streets.gpkg",
+      "description": "Today's streets, an OpenStreetMap extract",
+      "encodingFormat": "application/geopackage+sqlite3",
+      "license": "https://opendatacommons.org/licenses/odbl/1-0/"
+    }
+  ],
+  "weekly_map": {
+    "status": "draft",
+    "number": 1,
+    "theme": "[[theme]]",
+    "place": "Brazil",
+    "sentence": "[[one sentence]]",
+    "finding": "[[what the map shows, with its number]]",
+    "time_steps": [
+      "[[year]]"
+    ],
+    "still": "map.png",
+    "video": "map.mp4",
+    "alt": "[[alt text of the finished map]]",
+    "method": [
+      "[[step]]"
+    ],
+    "limits": [
+      "[[limit]]"
+    ],
+    "sources": [
+      {
+        "name": "[[source]]",
+        "url": "[[address]]"
+      }
+    ],
+    "portuguese": {
+      "title": "[[título]]",
+      "text": "[[texto]]"
+    }
+  }
+}

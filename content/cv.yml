@@ -1,0 +1,31 @@
+updated: "Lattes CV of August 2026"
+pdf: ""        # put the file in static/ and write its name here
+sections:
+  - title: Positions
+    rows:
+      - {home: true, when: "2025–today", what: "Postdoctoral researcher, NIPE and CP2b, UNICAMP", more: "FAPESP fellowship 2025/08745-2. Axis 1, waste inventory and technology mapping, which I coordinate with Rubens Lamparelli."}
+      - {home: true, when: "2023–2024", what: "Visiting doctoral researcher, KRIHS, South Korea", more: "Korea Research Institute for Human Settlements, with a CAPES fellowship."}
+      - {when: "2022–2023", what: "Lecturer in Architecture and Urbanism, CEUNSP", more: "Design studios, urban planning and environmental comfort."}
+      - {when: "2019", what: "Adviser, Planning Department, City of Bragança Paulista", more: "Zoning review and the update of the city’s master plan."}
+      - {when: "2017–2019", what: "Technician, Centre for Urban Studies, Universidade São Francisco", more: "Projects with city governments."}
+  - title: Education
+    rows:
+      - {home: true, when: "2025", what: "PhD in Architecture and Urbanism, PUC-Campinas", more: "Dengue, Covid-19 and urbanisation. CAPES scholarship, with a stay at KRIHS."}
+      - {home: true, when: "2021", what: "Master’s in Architecture and Urbanism, PUC-Campinas", more: "Urban sprawl and the Cantareira water system. CNPq scholarship."}
+      - {when: "2019", what: "Degree in Architecture and Urbanism, Universidade São Francisco"}
+  - title: International work
+    rows:
+      - {when: "2026", what: "Adviser, UN 17 SDGs Commission, International Union of Architects (UIA)", more: "Data and maps for Panorama SDG and SDG Toolbox, launched at the UIA World Congress in Barcelona."}
+      - {when: "2026", what: "Speaker and volunteer, FOSS4G Europe, Timișoara, Romania"}
+      - {when: "2026", what: "Technical visit, DBFZ, Leipzig, Germany", more: "German Biomass Research Centre."}
+  - title: Service
+    rows:
+      - {when: "2026", what: "Organising and scientific committees, 1st São Paulo Forum on Biogas and Bioproducts"}
+      - {when: "2025–today", what: "Reviewer, Hygeia and Interagir"}
+      - {when: "2022–today", what: "Reviewer, Risco"}
+      - {when: "2020–2025", what: "Volunteer, Campanha Nacional Despejo Zero", more: "National campaign against evictions; coordinated the communication group."}
+  - title: Skills
+    rows:
+      - {when: "Mapping", what: "PostGIS, QGIS, ArcGIS Pro, Google Earth Engine, remote sensing"}
+      - {when: "Code", what: "Python, R, FastAPI, Leaflet, Docker, GeoServer"}
+      - {when: "Languages", what: "Portuguese, English, Spanish; some French, Japanese and Korean"}

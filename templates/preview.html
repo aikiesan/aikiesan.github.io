@@ -1,0 +1,33 @@
+{% import 'chrome.html' as c %}{% import 'parts.html' as p %}
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Lucas personal hub</title>
+<meta name="claude:search" content="Private preview of a personal website with seven pages: home, news, maps, one map page, publications, data and code, and CV. The visitor moves between pages with the menu. Laid out like a printed map sheet in sea colours: a framed map, serif title, and a colour legend that is the menu. Also known as an academic homepage or portfolio.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="{{ site.fonts }}">
+<style>{{ css }} main[hidden]{display:none}</style>
+</head>
+<body>
+<div class="bar"><div class="in">Private preview, not online. Hatched boxes are blanks still to fill in.</div></div>
+{{ c.top(site, url, 'home') }}
+{% for key, html in parts %}<main data-page="{{ key }}"{% if key != 'home' %} hidden{% endif %}>{{ html }}</main>
+{% endfor %}
+{{ c.bottom(site, home, up, one, release) }}
+<script>{{ js }}
+{
+  const pages = [...document.querySelectorAll('main[data-page]')], links = [...document.querySelectorAll('header .legend a')], top = document.querySelector('header');
+  const show = () => {
+    const want = location.hash.slice(1);
+    if (want === 'contact') return;                 // the footer is on every page
+    const page = pages.find(p => p.dataset.page === want) || pages[0];
+    for (const p of pages) p.hidden = p !== page;
+    for (const a of links) a.getAttribute('href') === '#' + page.dataset.page ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+    top.hidden = page === pages[0];
+    scrollTo(0, 0);
+  };
+  addEventListener('hashchange', show); show();
+}</script>
+</body>
+</html>

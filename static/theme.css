@@ -1,0 +1,9 @@
+/* The look, in one place: a map sheet. The colours are the sea ramp of the national maps. */
+:root{
+  color-scheme:light;
+  --page:#fff; --ink:#14181b; --quiet:#4d565b; --rule:#b8c3c8; --land:#d5d8d7; --sea:#e8eef1;
+  --r1:#f3ead0; --r2:#b9dccb; --r3:#6dbbba; --r4:#2f8ba4; --r5:#15597f; --r6:#ef4b2b;   /* the menu, left to right */
+  --t1:#f8c62c; --t2:#f58f4e; --t3:#e2557f; --t4:#a62c86; --t5:#571a68;                 /* time, on maps only */
+  --title:Alegreya,Georgia,serif;
+  --face:"Alegreya Sans","Trebuchet MS",sans-serif;
+}

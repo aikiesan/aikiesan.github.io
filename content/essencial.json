@@ -1,0 +1,48 @@
+{
+ "count": 98,
+ "with_doi": 72,
+ "latest": [
+  {
+   "number": 131,
+   "date": "2026-12-06",
+   "slug": "131-lenha-da-mata-ou-plantada-brasil",
+   "doi": "10.5281/zenodo.24906274",
+   "title": "Firewood: native or planted"
+  },
+  {
+   "number": 130,
+   "date": "2026-12-05",
+   "slug": "130-a-floresta-que-se-planta-brasil",
+   "doi": "10.5281/zenodo.24874571",
+   "title": "The forest that is planted"
+  },
+  {
+   "number": 129,
+   "date": "2026-12-04",
+   "slug": "129-onde-esta-o-esterco-brasil",
+   "doi": "10.5281/zenodo.24845841",
+   "title": "Where the manure is"
+  },
+  {
+   "number": 128,
+   "date": "2026-12-03",
+   "slug": "128-a-lavoura-que-manda-brasil",
+   "doi": "10.5281/zenodo.24787807",
+   "title": "The crop in charge"
+  },
+  {
+   "number": 127,
+   "date": "2026-12-02",
+   "slug": "127-eletricidade-da-biomassa-brasil",
+   "doi": "10.5281/zenodo.24787770",
+   "title": "Electricity from biomass"
+  },
+  {
+   "number": 126,
+   "date": "2026-12-01",
+   "slug": "126-mais-boi-que-gente-brasil",
+   "doi": "10.5281/zenodo.24746919",
+   "title": "More cattle than people"
+  }
+ ]
+}

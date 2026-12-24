@@ -1,0 +1,19 @@
+# Everything that is likely to change lives here.
+base_url: https://aikiesan.github.io/   # replace with the domain once it is bought
+domain: ""                                # e.g. example.com; writes the CNAME file for GitHub Pages
+name: Lucas Nakamura Cerejo
+series: Weekly Map 2027
+email: lucasnc@unicamp.br
+fonts: "https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..900;1,400..900&family=Alegreya+Sans:wght@400;500;700&display=swap"
+show_planned: false   # true lists coming maps from content/planned.yml (title, date and the other card fields)
+description: >-
+  Lucas Nakamura Cerejo, architect, urban planner and spatial data researcher at UNICAMP.
+  Publications, maps of Brazil, open data, weekly news and CV.
+links:
+  - {name: LinkedIn, url: "https://www.linkedin.com/in/lucas-nakamura-cerejo-b50334179/"}
+  - {name: GitHub, url: "https://github.com/aikiesan"}
+  - {name: ORCID, url: "https://orcid.org/0000-0002-9292-2752"}
+  - {name: Lattes, url: "http://lattes.cnpq.br/9131453561416650"}
+  - {name: Google Scholar, url: "https://scholar.google.com/citations?user=AhFVjwkAAAAJ"}
+  - {name: Zenodo, url: "https://zenodo.org/communities/essencial-geo"}
+  - {name: OpenStreetMap, url: "", todo: "OpenStreetMap username"}

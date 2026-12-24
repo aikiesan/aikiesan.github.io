@@ -1,0 +1,34 @@
+{% import 'chrome.html' as c %}
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title if key == 'home' else title ~ ' | ' ~ site.name }}</title>
+<meta name="description" content="{{ m.ld.description if m else site.description }}">
+{% if m and m.draft %}<meta name="robots" content="noindex">
+{% endif %}
+<link rel="canonical" href="{{ canonical }}">
+<link rel="alternate" type="application/rss+xml" title="News" href="{{ up }}rss.xml">
+<meta property="og:title" content="{{ title }}"><meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ base }}{{ 'maps/' ~ m.slug ~ '/' ~ m.still if m and m.still_ready else 'img/portrait.jpg' }}">
+{% if m %}
+<meta name="citation_title" content="{{ m.title }}"><meta name="citation_author" content="Cerejo, Lucas Nakamura">
+<meta name="citation_publication_date" content="{{ m.date | replace('-', '/') }}"><meta name="citation_publisher" content="Zenodo">
+{% if m.doi_ready %}<meta name="citation_doi" content="{{ m.doi }}">
+{% endif %}
+{% endif %}
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 1h24v30H4z' fill='%2314181b'/%3E%3Cpath d='M7 4h18v18H7z' fill='%236dbbba'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="{{ site.fonts }}">
+<style>{{ css }}</style>
+{% if ld %}<script type="application/ld+json">{{ ld }}</script>
+{% endif %}
+</head>
+<body>
+{% if key != 'home' %}{{ c.top(site, url, key) }}{% endif %}
+<main>{{ body }}</main>
+{{ c.bottom(site, home, up, one, release) }}
+<script>{{ js }}</script>
+</body>
+</html>

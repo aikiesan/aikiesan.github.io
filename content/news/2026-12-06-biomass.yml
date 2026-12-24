@@ -1,0 +1,10 @@
+date: 2026-12-06
+title: Six maps of Brazil’s biomass, each with a DOI
+text: >-
+  From cattle to firewood, the first six plates of the Biomass monitor are out in Essencial.
+  The first one shows that 3,197 of Brazil’s 5,571 municipalities have more cattle than people.
+image: 126-map.jpg
+alt: "Map of Brazil shaded by cattle per inhabitant, darkest from Rondônia to Mato Grosso do Sul"
+links:
+  - {name: "More cattle than people", url: "https://doi.org/10.5281/zenodo.24746919"}
+  - {name: "Firewood: native or planted", url: "https://doi.org/10.5281/zenodo.24906274"}

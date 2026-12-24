@@ -1,0 +1,52 @@
+# The two sentences under the name.
+intro: >-
+  I am an architect and urban planner who maps Brazil with open data, now a postdoctoral
+  researcher at UNICAMP. Every Tuesday of 2027 I publish one map, with its data, code and a DOI.
+portrait: portrait.jpg
+year: 2027
+# The large map at the top. Draw it from a published data file, never by hand.
+hero:
+  image: hero.jpg
+  label: On this map
+  title: "Cattle per person in 2024, from cream (fewer than 1 for every 10 people) to orange (20 or more each)"
+  alt: "Map of Brazil by municipality, shaded by cattle per person. Orange marks 20 or more, mostly from Rondônia and Mato Grosso to Mato Grosso do Sul, Tocantins and southern Pará"
+  url: "https://doi.org/10.5281/zenodo.24746919"
+# One dog per tool. "where" says where the tool is really used.
+stack:
+  - {tool: Python, where: "Cleans and joins the public data behind PILAR-2b and every map here."}
+  - {tool: PostGIS, where: "Holds the PILAR-2b database, municipality by municipality."}
+  - {tool: QGIS, where: "Ships as ready-made styles inside the Essencial map files."}
+  - {tool: Leaflet, where: "Draws the web maps of PILAR-2b and Panorama SDG."}
+  - {tool: R, where: "Statistics."}
+  - {tool: FastAPI, where: "Serves the data of PILAR-2b and Panorama SDG."}
+  - {tool: GeoServer, where: "Publishes PILAR-2b layers as WMS and WFS."}
+  - {tool: Docker, where: "Runs PILAR-2b and Panorama SDG on any machine."}
+research:
+  - title: Biogas from what Brazil throws away
+    text: >-
+      At NIPE and CP2b, with a FAPESP fellowship, I map farm, livestock and city residues and
+      estimate how much biogas they could give. The result is PILAR-2b, an open web GIS.
+    links:
+      - {name: Open PILAR-2b, url: "https://cp2b.unicamp.br/pilar2b/en"}
+      - {name: Code, url: "https://github.com/aikiesan/Pilar-2b"}
+  - title: Same fields, different numbers
+    text: >-
+      Satellite land cover and official farm statistics do not always agree. This open pipeline
+      compares them for all 5,571 municipalities of Brazil, from 2008 onwards.
+    links:
+      - {name: Code, url: "https://github.com/aikiesan/Biomass_Brasil_Pipeline"}
+  - title: Architecture for the 2030 Agenda
+    text: >-
+      For the International Union of Architects I build the data side of Panorama SDG, a world
+      map of projects that work towards the Sustainable Development Goals.
+    links:
+      - {name: Code, url: "https://github.com/aikiesan/Panorama_SDGs"}
+  - title: Where disease meets the city
+    text: >-
+      My PhD followed dengue and Covid-19 through Campinas and its built environment, with a
+      research stay at KRIHS, in South Korea.
+    links:
+      - {name: Publications, page: publications}
+portuguese: >-
+  Sou arquiteto e urbanista e faço mapas do Brasil com dados abertos. Hoje sou pesquisador de
+  pós-doutorado no NIPE/UNICAMP. Toda terça-feira de 2027 publico um mapa, com dados, código e DOI.

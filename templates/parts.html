@@ -1,0 +1,26 @@
+{% macro shape(place, brazil, zoom=170) %}
+{% set at = brazil.places.get(place) %}
+<svg viewBox="{% if at %}{{ at[0] - zoom / 2 }} {{ at[1] - zoom / 2 }} {{ zoom }} {{ zoom }}{% else %}0 0 {{ brazil.width }} {{ brazil.height }}{% endif %}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<use href="#brazil"/>{% if at %}<circle class="dot" cx="{{ at[0] }}" cy="{{ at[1] }}" r="{{ zoom / 34 }}" stroke-width="{{ zoom / 100 }}"/>{% endif %}</svg>
+{% endmacro %}
+
+{% macro brazil_def(brazil) %}
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="brazil">{% for d in brazil.states.values() %}<path class="uf" d="{{ d }}"/>{% endfor %}</g></defs></svg>
+{% endmacro %}
+
+{% macro sheet(m, brazil, up, one, video=False) %}
+<div class="sheet{% if m.still_ready and not one %} whole{% endif %}"><div class="pic">
+{% if video and m.video_ready and not one %}<video controls loop muted playsinline preload="metadata" poster="{{ m.still }}"><source src="{{ m.video }}" type="video/mp4"></video>
+{% elif m.still_ready and not one %}<img src="{{ up }}maps/{{ m.slug }}/{{ m.still }}" alt="{{ m.alt }}">
+{% else %}{{ shape(m.place, brazil) }}<p class="note"><mark>{{ 'Animation (map.mp4) goes here' if video and m.video else 'Map (map.png) goes here' }}</mark></p>{% endif %}
+</div>
+{% if not (m.still_ready and not one) %}<div><h3>{{ m.title }}</h3><i>{{ m.sentence }}</i></div>
+{% if m.time_steps | length > 1 %}<div class="time" aria-hidden="true">{% for i in range(1, 6) %}<span style="background:var(--t{{ i }})"></span>{% endfor %}</div>
+<div class="years"><span>{{ m.time_steps[0] }}</span><span>{{ m.time_steps[-1] | mark }}</span></div>
+{% elif m.time_steps %}<div class="years"><span>{{ m.time_steps[0] | mark }}</span></div>{% endif %}{% endif %}
+</div>
+{% endmacro %}
+
+{% macro out(links, url) %}
+{% if links %}<div class="links">{% for l in links %}<a href="{{ url(l.page) if l.page is defined else l.url }}">{{ l.name }}</a>{% endfor %}</div>{% endif %}
+{% endmacro %}

@@ -1,0 +1,16 @@
+{% import 'parts.html' as p %}
+{% if not one %}{{ p.brazil_def(brazil) }}{% endif %}
+<section class="field band"><div class="in mapview">{{ p.sheet(m, brazil, up, one, video=True) }}
+<div class="side"><h1>{{ m.title }}</h1><p class="find">{{ m.finding | mark }}</p><p>{{ m.sentence }}</p>
+<dl class="facts"><dt>Place</dt><dd>{{ m.place_name }}</dd><dt>Years</dt><dd>{{ m.coverage | mark }}</dd><dt>Published</dt><dd>{{ m.date | day }}</dd><dt>DOI</dt><dd>{% if m.doi_ready %}<a href="https://doi.org/{{ m.doi }}">{{ m.doi }}</a>{% else %}{{ m.doi | mark }}{% endif %}</dd></dl>
+<div class="row"><a class="btn" href="{{ url('maps') }}">All maps</a></div></div></div></section>
+<section class="band"><div class="in"><h2>Files</h2><table><thead><tr><th>File</th><th>What it holds</th><th>Licence</th><th>Size</th></tr></thead><tbody>
+{% for f in m.files %}<tr><td>{% if f.href %}<a href="{{ f.href }}">{{ f.name }}</a>{% elif f.local and not one %}<a href="{{ f.name }}" download>{{ f.name }}</a>{% else %}{{ f.name }}{% endif %}</td><td>{{ f.description }}</td><td>{{ f.licence }}</td><td>{% if f.local or f.href %}{{ f.size }}{% else %}<mark>file to come</mark>{% endif %}</td></tr>{% endfor %}
+<tr><td>{% if one %}metadata.json{% else %}<a href="metadata.json">metadata.json</a>{% endif %}</td><td>The facts on this page, for software to read</td><td>CC BY 4.0</td><td></td></tr></tbody></table></div></section>
+<section class="band"><div class="in two" style="margin-top:0"><div><h2>Method</h2><ol class="prose">{% for t in m.method %}<li>{{ t | mark }}</li>{% endfor %}</ol></div>
+<div><h2>Limits</h2><ul class="prose">{% for t in m.limits %}<li>{{ t | mark }}</li>{% endfor %}</ul>
+<h3 style="margin-top:28px">Sources</h3><div class="links">{% for s in m.sources %}<a href="{{ s.url }}">{{ s.name | mark }}</a>{% endfor %}</div></div></div></section>
+<section class="field band"><div class="in"><h2>How to cite</h2>
+<div class="cite"><p id="cite-{{ m.number }}">{{ m.citation | mark }}</p><button class="btn" type="button" data-copy="cite-{{ m.number }}">Copy citation</button></div>
+<div class="cite"><pre id="bib-{{ m.number }}">{{ m.bibtex | mark }}</pre><button class="btn" type="button" data-copy="bib-{{ m.number }}">Copy BibTeX</button></div></div></section>
+{% if m.portuguese %}<section class="band" lang="pt-BR"><div class="in"><h2>{{ m.portuguese.title }}</h2><p style="margin-top:16px">{{ m.portuguese.text | mark }}</p></div></section>{% endif %}

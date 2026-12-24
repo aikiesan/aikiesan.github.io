@@ -1,0 +1,5 @@
+<section class="field head"><div class="in"><h1>CV</h1><p>Short version. The full record is on <a href="http://lattes.cnpq.br/9131453561416650">Lattes</a> and <a href="https://orcid.org/0000-0002-9292-2752">ORCID</a>.</p>
+<div class="row" style="margin-top:22px">{% if cv.pdf %}<a class="btn" href="{{ up }}{{ cv.pdf }}">Download as PDF</a>{% elif not release %}<mark>PDF to download</mark>{% endif %}</div></div></section>
+<section class="band"><div class="in">{% for s in cv.sections %}<div class="sec"><h2>{{ s.title }}</h2><div class="list">
+{% for r in s.rows %}<div class="r"><span class="when">{{ r.when }}</span><div><b>{{ r.what }}</b>{% if r.more is defined %}<p>{{ r.more }}</p>{% endif %}</div></div>{% endfor %}</div></div>{% endfor %}
+<p class="quiet" style="margin-top:40px">Based on the {{ cv.updated }}.</p></div></section>
